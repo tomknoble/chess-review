@@ -91,7 +91,7 @@ const TAGS = {
   missed_tactic:['Missing tactics','A capture or check was stronger than what you played. Daily puzzles train this.'],
   other:['Other weaker moves','The engine simply preferred a different move.']
 };
-let S = {g:null, ply:0, flip:false, mode:'normal', tab:'overview', line:null};
+let S = {g:null, ply:0, flip:false, mode:'normal', tab:'overview', line:null, sel:null, attempt:null};
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -122,6 +122,19 @@ function sanWords(san){
   }
   return (cap ? who+' takes on '+sq : who+' moves to '+sq)+promo+sfx;
 }
+function evalWords(cp,mate){
+  if(mate!==null&&mate!==undefined&&mate!==0) return mate>0?'you can force checkmate':'you get checkmated';
+  const v=cp/100;
+  if(v>=5) return 'you are winning easily';
+  if(v>=2.5) return 'you are about a piece ahead, or more';
+  if(v>=1) return 'you are clearly better (a pawn or two ahead)';
+  if(v>=0.4) return 'you are slightly better';
+  if(v>-0.4) return 'the position is about equal';
+  if(v>-1) return 'you are slightly worse';
+  if(v>-2.5) return 'you are clearly worse';
+  if(v>-5) return 'you are a piece or more behind';
+  return 'you are losing badly';
+}
 function sideName(g,col){
   if(!g.mycolor) return col==='w'?'White':'Black';
   return ((col==='w')===(g.mycolor==='white'))?'You':'Opponent';
@@ -148,7 +161,7 @@ function arrow(from,to,color,flip){
   return `<g opacity=".85"><line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="${color}" stroke-width="10" stroke-linecap="round"/>`+
          `<polygon points="${p1} ${p2} ${p3}" fill="${color}"/></g>`;
 }
-function boardSVG(fen, flip, hl, arrows){
+function boardSVG(fen, flip, hl, arrows, overlay){
   // 24px margin on the left and bottom holds the file letters (a-h) and rank numbers (1-8)
   let s = `<svg viewBox="0 0 504 504" xmlns="http://www.w3.org/2000/svg"><g transform="translate(24,0)">`;
   for(let r=0;r<8;r++)for(let f=0;f<8;f++){
@@ -161,13 +174,41 @@ function boardSVG(fen, flip, hl, arrows){
     s+=`<g transform="translate(${xy.x},${xy.y}) scale(${60/45})">${D.pieces[p.ch]}</g>`;
   }
   (arrows||[]).forEach(a=>{s+=arrow(a.from,a.to,a.color,flip);});
-  s+=`</g>`;
+  s+=(overlay||'')+`</g>`;
   for(let i=0;i<8;i++){
     const file=String.fromCharCode(97+(flip?7-i:i)), rank=flip?i+1:8-i;
     s+=`<text x="${24+i*60+30}" y="498" text-anchor="middle" font-size="16" font-weight="600" fill="#e8e6e1" font-family="system-ui,sans-serif">${file}</text>`;
     s+=`<text x="11" y="${i*60+30}" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="600" fill="#e8e6e1" font-family="system-ui,sans-serif">${rank}</text>`;
   }
   return s+'</svg>';
+}
+
+function quizOverlay(p,flip){
+  let s='';
+  if(S.sel){
+    const xy=sqXY(S.sel,flip);
+    s+=`<rect x="${xy.x}" y="${xy.y}" width="60" height="60" fill="#f6f669" opacity=".6"/>`;
+    p.lg.filter(u=>u.startsWith(S.sel)).forEach(u=>{ const q=sqXY(u.slice(2,4),flip); s+=`<circle cx="${q.x+30}" cy="${q.y+30}" r="10" fill="#222" opacity=".35"/>`; });
+  }
+  for(let r=0;r<8;r++)for(let f=0;f<8;f++){
+    const sq=String.fromCharCode(97+f)+(r+1), xy=sqXY(sq,flip);
+    s+=`<rect x="${xy.x}" y="${xy.y}" width="60" height="60" fill="transparent" style="cursor:pointer" onclick="CR.sq('${sq}')"/>`;
+  }
+  return s;
+}
+function puzzleVerdict(g,p,uci){
+  const sg=p.col==='w'?1:-1, pov=c=>sg*c, top=p.pz[0];
+  const cand=p.pz.find(c=>c.u===uci), sc=c=>fmt(c.c,c.m,sg);
+  const sq=uci.slice(0,2)+' \u2192 '+uci.slice(2,4);
+  const played = uci===p.u ? ' (That is the move you played in the game.)' : '';
+  if(uci===p.bu) return `<div style="margin:8px 0;color:#7fb069"><b>\u2714 Correct!</b> ${esc(sanWords(top.s))} is the engine's top choice (${sc(top)}).${played}</div>`;
+  if(cand){
+    const diff=pov(top.c)-pov(cand.c);
+    if(diff<=40) return `<div style="margin:8px 0;color:#7fb069"><b>\u2714 Also very good.</b> ${esc(sanWords(cand.s))} scores ${sc(cand)}, about as good as the best move (${sc(top)}).${played}</div>`;
+    if(diff<=150) return `<div style="margin:8px 0;color:#d9c04a"><b>Decent, but weaker.</b> ${esc(sanWords(cand.s))} scores ${sc(cand)}; the best move scores ${sc(top)}. Try again?${played}</div>`;
+    return `<div style="margin:8px 0;color:#e8923c"><b>Playable, but clearly weaker.</b> ${esc(sanWords(cand.s))} scores ${sc(cand)} against ${sc(top)} for the best move. Try again?${played}</div>`;
+  }
+  return `<div style="margin:8px 0;color:#e8923c"><b>Not in the engine's top 5 moves</b>, so it is probably weaker (${sq}).${played} Try another move, or show the answer.</div>`;
 }
 
 /* ---------- sidebar ---------- */
@@ -251,7 +292,9 @@ function renderGame(){
       arrows.push({from:p.u.slice(0,2),to:p.u.slice(2,4),color:'#e5534b'});
     }
   }
+  if(p && S.mode==='quiz' && S.attempt) arrows.push({from:S.attempt.slice(0,2),to:S.attempt.slice(2,4),color:'#4c8dff'});
   const flip = S.flip ? !(g.mycolor==='black') : (g.mycolor==='black');
+  const ov = (p && S.mode==='quiz' && p.lg) ? quizOverlay(p,flip) : '';
   // eval for bar (white POV)
   let cp = g.start && !p ? (g.plies[0]?g.plies[0].c0:0) : (showBefore?p.c0:(p?p.c:0));
   const wp = winp(cp);
@@ -260,7 +303,7 @@ function renderGame(){
   let h = `<h2>${esc(g.white)} <span class="mute">vs</span> ${esc(g.black)} <span class="chip ${g.outcome||'N'}" style="vertical-align:middle">${g.outcome||g.result}</span></h2>`;
   h += `<div class="mute" style="margin-bottom:10px">${esc(g.date)} · ${esc(g.term||'')} · You played ${g.mycolor||'–'}${g.mycolor?` · your accuracy ${(g.mycolor==='white'?g.accw:g.accb)}%`:''}</div>`;
   h += `<div id="top"><div id="boardwrap"><div id="evalbar"><div class="w" style="height:${flip?100-wp:wp}%"></div></div>`+
-       `<div id="boardcol"><div class="who"><span>${esc(topName)}</span><span class="mute">${esc(topElo)}</span></div>${boardSVG(fen,flip,hl,arrows)}`+
+       `<div id="boardcol"><div class="who"><span>${esc(topName)}</span><span class="mute">${esc(topElo)}</span></div>${boardSVG(fen,flip,hl,arrows,ov)}`+
        `<div class="who"><span>${esc(botName)}</span><span class="mute">${esc(botElo)}</span></div>`+
        `<div class="btns"><button class="b" onclick="CR.go(0)">⏮</button><button class="b" onclick="CR.step(-1)">◀</button><button class="b" onclick="CR.step(1)">▶</button><button class="b" onclick="CR.go(${n})">⏭</button><button class="b" onclick="CR.flip()">Flip</button></div></div></div>`;
   h += `<div id="panel"><div class="commentary">${commentary(g,p,sign)}</div>`;
@@ -283,17 +326,23 @@ function commentary(g,p,sign){
   const sg = g.mycolor?mySign(g):1;
   const words = (san)=>`${esc(sanWords(san))} <span class="mute">(${esc(san)})</span>`;
   if(S.mode==='quiz'){
-    return `<span class="badge" style="background:#58a6ff">Puzzle</span><b>Move ${moveNo} \u2014 ${esc(p.col==='w'?'White':'Black')} to move</b>`+
-      `<div style="margin:8px 0">Here you played: <b>${esc(sanWords(p.s))}</b>. Can you find something better? Look at what the opponent threatens and what you can capture or attack.</div>`+
-      `<div class="btns"><button class="b pri" onclick="CR.reveal()">Show the answer</button><button class="b" onclick="CR.normal()">Back to the game</button></div>`;
+    const interactive = !!(p.lg && p.pz);
+    let h=`<span class="badge" style="background:#58a6ff">Puzzle</span><b>Move ${moveNo} \u2014 ${esc(p.col==='w'?'White':'Black')} to move</b>`;
+    h+=`<div style="margin:8px 0">In the game you played: <b>${esc(sanWords(p.s))}</b>. Can you find something better?`+(interactive?` <b>Click a piece, then click where it should go.</b>`:` Look at what the opponent threatens and what you can capture or attack.`)+`</div>`;
+    if(interactive && S.attempt) h+=puzzleVerdict(g,p,S.attempt);
+    h+=`<div class="btns"><button class="b pri" onclick="CR.reveal()">Show the answer</button><button class="b" onclick="CR.normal()">Back to the game</button></div>`;
+    return h;
   }
   if(S.mode==='line' && S.line && p[S.line.kind]){
     const L=p[S.line.kind], first = S.line.kind==='bl' ? p.col : (p.col==='w'?'b':'w');
     let h=`<span class="badge" style="background:#58a6ff">Line preview</span><b>${S.line.kind==='bl'?'What the engine would play instead':'What could happen after your move'}</b>`;
+    if(S.line.kind==='bl' && p.trap) h+=`<div style="margin:8px 0;padding:8px 10px;border-left:3px solid #58a6ff;background:#262c36"><b>Why it works:</b> ${esc(p.trap)}</div>`;
     h+=`<div class="mute" style="margin:4px 0 8px">Step through with \u25c0 \u25b6. The blue arrow shows the move just played.</div><ol style="margin:0;padding-left:22px">`;
     L.forEach((m,i)=>{ const col = (i%2===0)?first:(first==='w'?'b':'w');
       h+=`<li style="${S.line.i===i+1?'font-weight:700':'color:var(--mute)'}">${esc(sideName(g,col))}: ${esc(sanWords(m.s))} <span class="mute">(${esc(m.s)})</span></li>`; });
-    h+=`</ol><div class="btns"><button class="b" onclick="CR.lstep(-1)">\u25c0</button><button class="b" onclick="CR.lstep(1)">\u25b6</button><button class="b pri" onclick="CR.normal()">Back to the game</button></div>`;
+    const rc = S.line.kind==='bl' ? [p.c0,p.m0] : [p.c,p.m];
+    h+=`</ol><div style="margin-top:8px"><b>Result:</b> ${fmt(rc[0],rc[1],sg)} \u2014 ${esc(evalWords(sg*rc[0], rc[1]===null||rc[1]===undefined?null:sg*rc[1]))}</div>`;
+    h+=`<div class="btns"><button class="b" onclick="CR.lstep(-1)">\u25c0</button><button class="b" onclick="CR.lstep(1)">\u25b6</button><button class="b pri" onclick="CR.normal()">Back to the game</button></div>`;
     return h;
   }
   const flagged=(p.k==='inaccuracy'||p.k==='mistake'||p.k==='blunder')&&p.b;
@@ -302,10 +351,11 @@ function commentary(g,p,sign){
   if(p.w) h += `<div style="margin:8px 0">${esc(p.w)}</div>`;
   if(p.hr) h += `<div style="margin:8px 0"><b>Their winning reply:</b> ${words(p.hr)}</div>`;
   if(flagged) h += `<div style="margin:8px 0"><b>Better was:</b> ${words(p.b)}</div>`;
+  if(flagged && p.trap) h += `<div style="margin:8px 0;padding:8px 10px;border-left:3px solid #58a6ff;background:#262c36"><b>Why it works:</b> ${esc(p.trap)}</div>`;
   else if(p.k==='best') h += `<div class="mute" style="margin:8px 0">This was the engine's top choice.</div>`;
   h += `<div class="btns">`;
   if(flagged){
-    h += S.mode==='reveal' ? `<button class="b" onclick="CR.normal()">Back to position after the move</button>` : `<button class="b pri" onclick="CR.quiz()">Try it as a puzzle</button><button class="b" onclick="CR.reveal()">Show best move</button>`;
+    h += S.mode==='reveal' ? `<button class="b" onclick="CR.normal()">Back to position after the move</button>` : (p.pz?`<button class="b pri" onclick="CR.quiz()">Try it as a puzzle</button>`:'')+`<button class="b" onclick="CR.reveal()">Show best move</button>`;
     if(p.bl) h += `<button class="b" onclick="CR.line('bl')">\u25b6 Play the better line</button>`;
     if(p.rlf && (p.k==='mistake'||p.k==='blunder')) h += `<button class="b" onclick="CR.line('rlf')">\u25b6 What happens after my move</button>`;
   }
@@ -352,15 +402,25 @@ function refresh(){ renderSide(); if(S.tab==='game') renderGame(); else renderOv
 window.CR = {
   overview(){S.tab='overview';S.g=null;refresh();window.scrollTo(0,0);},
   open(i){S.tab='game';S.g=i;S.ply=0;S.mode='normal';S.flip=false;refresh();window.scrollTo(0,0);},
-  openAt(i,ply,mode){S.tab='game';S.g=i;S.ply=ply;S.mode=mode;S.flip=false;refresh();window.scrollTo(0,0);},
-  go(n){S.ply=n;S.mode='normal';S.line=null;renderGame();},
-  step(d){S.ply+=d;S.mode='normal';S.line=null;renderGame();},
+  openAt(i,ply,mode){S.tab='game';S.g=i;S.ply=ply;S.mode=mode;S.flip=false;S.sel=null;S.attempt=null;S.line=null;refresh();window.scrollTo(0,0);},
+  go(n){S.ply=n;S.mode='normal';S.line=null;S.sel=null;S.attempt=null;renderGame();},
+  step(d){S.ply+=d;S.mode='normal';S.line=null;S.sel=null;S.attempt=null;renderGame();},
   line(kind){S.mode='line';S.line={kind:kind,i:0};renderGame();},
   lstep(d){const L=curGame().plies[S.ply-1][S.line.kind]||[];S.line.i=Math.max(0,Math.min(L.length,S.line.i+d));renderGame();},
   flip(){S.flip=!S.flip;renderGame();},
-  quiz(){S.mode='quiz';renderGame();},
-  reveal(){S.mode='reveal';renderGame();},
-  normal(){S.mode='normal';S.line=null;renderGame();},
+  quiz(){S.mode='quiz';S.sel=null;S.attempt=null;renderGame();},
+  reveal(){S.mode='reveal';S.sel=null;renderGame();},
+  normal(){S.mode='normal';S.line=null;S.sel=null;S.attempt=null;renderGame();},
+  sq(sq){
+    const g=curGame(), p=S.ply>0?g.plies[S.ply-1]:null;
+    if(S.mode!=='quiz'||!p||!p.lg) return;
+    const froms=new Set(p.lg.map(u=>u.slice(0,2)));
+    if(S.sel && S.sel!==sq){
+      const c=p.lg.filter(u=>u.startsWith(S.sel+sq));
+      if(c.length){ S.attempt=c.find(u=>u.length===4)||c.find(u=>u.endsWith('q'))||c[0]; S.sel=null; renderGame(); return; }
+    }
+    S.sel=froms.has(sq)?sq:null; S.attempt=null; renderGame();
+  },
   graphClick(ev,n){const r=ev.currentTarget.getBoundingClientRect();S.ply=Math.round(((ev.clientX-r.left)/r.width)*n);S.mode='normal';renderGame();}
 };
 document.addEventListener('keydown',e=>{

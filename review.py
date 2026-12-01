@@ -120,6 +120,51 @@ def line_fens(start_board, moves):
     return out
 
 
+def trap_note(bd, best, engine, depth, mover):
+    """If the engine's move looks like it hangs the piece it moves, explain why it doesn't."""
+    after = bd.copy()
+    after.push(best)
+    moved = after.piece_at(best.to_square)
+    if moved is None or VAL.get(moved.piece_type, 0) < 3:
+        return None
+    caps = [m for m in after.legal_moves if m.to_square == best.to_square and after.is_capture(m)]
+    if not caps:
+        return None
+    cap = min(caps, key=lambda m: VAL[after.piece_at(m.from_square).piece_type])
+    opp_san = after.san(cap)
+    x = after.copy()
+    x.push(cap)
+    if x.is_game_over():
+        return None
+    info = engine.analyse(x, chess.engine.Limit(depth=depth))
+    sc = info["score"].pov(mover)
+    cp = sc.score(mate_score=10000)
+    if cp < -50 or not info.get("pv"):
+        return None                      # the capture really does win something, so no "trap"
+    reply = x.san(info["pv"][0])
+    name = chess.piece_name(moved.piece_type)
+    if sc.is_mate() and sc.mate() > 0:
+        tail = f"you play {reply} and force checkmate."
+    elif cp >= 150:
+        tail = f"you play {reply} and are still clearly better (about {cp/100:.1f} pawns ahead)."
+    else:
+        tail = f"you play {reply} and the position stays balanced."
+    return f"It looks like this hangs your {name}, but if your opponent takes it with {opp_san}, {tail}"
+
+
+def puzzle_data(bd, engine, depth):
+    """Top-5 candidate moves (with scores) and all legal moves, for the click-to-play puzzle."""
+    out = []
+    for l in engine.analyse(bd, chess.engine.Limit(depth=depth), multipv=5):
+        if not l.get("pv"):
+            continue
+        sc = l["score"].white()
+        mate = sc.mate() if sc.is_mate() else None
+        cp = (CAP if sc.mate() > 0 else -CAP) if sc.is_mate() else max(-CAP, min(CAP, sc.score()))
+        out.append({"u": l["pv"][0].uci(), "s": bd.san(l["pv"][0]), "c": cp, "m": mate})
+    return out, [m.uci() for m in bd.legal_moves]
+
+
 def analyse_game(game, engine, depth, user):
     h = game.headers
     moves = list(game.mainline_moves())
@@ -172,9 +217,14 @@ def analyse_game(game, engine, depth, user):
             rec["tg"], rec["w"] = tag, text
             if extra:
                 rec["hr"] = extra
-            rec["bl"] = line_fens(bd, pv0[:6])                      # what the engine would play instead
+            rec["bl"] = line_fens(bd, pv0[:8])                      # what the engine would play instead
             if pv1 and not boards[i + 1].is_game_over():
-                rec["rlf"] = line_fens(boards[i + 1], pv1[:4])      # what happens after the move played
+                rec["rlf"] = line_fens(boards[i + 1], pv1[:6])      # what happens after the move played
+            trap = trap_note(bd, best, engine, depth, mover)
+            if trap:
+                rec["trap"] = trap
+            if rec["me"] and cls in ("mistake", "blunder"):
+                rec["pz"], rec["lg"] = puzzle_data(bd, engine, depth)
         plies.append(rec)
 
     result = h.get("Result", "*")
@@ -300,7 +350,7 @@ def main():
     games = []
     try:
         for n, g in enumerate(raw, 1):
-            blob = f"{g}|{depth}|{user}|v4"
+            blob = f"{g}|{depth}|{user}|v5"
             ck = os.path.join(cache_dir, hashlib.sha1(blob.encode()).hexdigest() + ".json")
             if os.path.exists(ck):
                 games.append(json.load(open(ck)))
