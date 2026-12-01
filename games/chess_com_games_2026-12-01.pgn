@@ -1,0 +1,962 @@
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.26"]
+[Round "-"]
+[White "tomknoble"]
+[Black "gaarapd"]
+[Result "1-0"]
+[WhiteElo "657"]
+[BlackElo "644"]
+[TimeControl "600"]
+[EndTime "7:16:31 GMT+0000"]
+[Termination "tomknoble won by checkmate"]
+
+1. e4 g6 2. Bc4 e6 3. d3 b6 4. Nc3 Bb7 5. Nf3 a6 6. a3 b5 7. Bb3 Bg7 8. Be3 Bc6
+9. O-O a5 10. a4 b4 11. Ne2 Bxb2 12. Bd4 Bxa1 13. Bxa1 f6 14. e5 fxe5 15. Bxe5
+Nf6 16. c3 bxc3 17. Nxc3 O-O 18. h3 d6 19. Bxe6+ Kh8 20. Bd4 Bd7 21. Ng5 Qe7 22.
+Re1 Bxe6 23. Nxe6 Qd7 24. g4 Ra6 25. g5 d5 26. Nxf8 Qxh3 27. gxf6 Qg4+ 28. Kf1
+Qxd4 29. Nb5 Qxf6 30. Re8 Kg7 31. Nxc7 Re6 32. Ncxe6+ Kh6 33. Rxb8 Qf5 34. d4
+Qf4 35. Rb5 Qe4 36. Qd2+ Kh5 37. Nxh7 Qh1+ 38. Ke2 Qe4+ 39. Qe3 Qc2+ 40. Qd2
+Qe4+ 41. Qe3 Qc2+ 42. Kf3 Kh4 43. Qf4+ Kh3 44. Qg3# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.26"]
+[Round "-"]
+[White "ato_s"]
+[Black "tomknoble"]
+[Result "0-1"]
+[WhiteElo "655"]
+[BlackElo "665"]
+[TimeControl "600"]
+[EndTime "7:27:39 GMT+0000"]
+[Termination "tomknoble won - game abandoned"]
+
+1. e4 e5 2. Nc3 Nf6 3. f3 Nc6 4. Nge2 Bc5 5. Ng3 d6 6. Nf5 O-O 7. Qe2 g6 8. Nh6+
+Kg7 9. d3 Nh5 10. Qd2 g5 11. Nf5+ Bxf5 12. exf5 f6 13. Nd5 Nd4 14. Be2 Nf4 15.
+Nxf4 exf4 16. c3 a5 17. cxd4 Bb4 18. Qxb4 axb4 19. Bd2 c5 20. dxc5 dxc5 21.
+O-O-O Re8 22. Rhe1 Qd5 23. Kb1 Qxf5 24. Rc1 b6 25. g4 Qd5 26. d4 Rxa2 27. Bc4
+Rxb2+ 28. Kxb2 Qxd4+ 29. Kb3 Rxe1 30. Rxe1 Qxd2 31. Re7+ Kg6 32. Bf7+ Kh6 33.
+Bg8 Qd3+ 34. Ka4 b5+ 35. Ka5 Qd8+ 36. Kxb5 Qxe7 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.26"]
+[Round "-"]
+[White "Bastsche"]
+[Black "tomknoble"]
+[Result "0-1"]
+[WhiteElo "623"]
+[BlackElo "673"]
+[TimeControl "600"]
+[EndTime "7:41:01 GMT+0000"]
+[Termination "tomknoble won by resignation"]
+
+1. d4 Nc6 2. c4 e6 3. a3 Nf6 4. Nc3 h6 5. g3 Bd6 6. Bg2 O-O 7. e3 Re8 8. b4 a6
+9. c5 Be7 10. Nge2 d5 11. O-O a5 12. Qb3 b6 13. Nf4 g5 14. Nd3 Ba6 15. Qc2 axb4
+16. axb4 Nxb4 17. Nxb4 Bxf1 18. Bxf1 Rxa1 19. Nc6 Qd7 20. Ne5 Qd8 21. Bd3 bxc5
+22. Bh7+ Nxh7 23. Ng4 h5 24. Nh6+ Kg7 25. Nf5+ exf5 26. Qxf5 Rxc1+ 27. Kg2 Rxc3
+0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.26"]
+[Round "-"]
+[White "notreallysad"]
+[Black "tomknoble"]
+[Result "1/2-1/2"]
+[WhiteElo "650"]
+[BlackElo "672"]
+[TimeControl "600"]
+[EndTime "12:07:43 GMT+0000"]
+[Termination "Game drawn by agreement"]
+
+1/2-1/2
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.26"]
+[Round "-"]
+[White "tomknoble"]
+[Black "rayan-cot"]
+[Result "1-0"]
+[WhiteElo "680"]
+[BlackElo "647"]
+[TimeControl "600"]
+[EndTime "12:12:31 GMT+0000"]
+[Termination "tomknoble won by checkmate"]
+
+1. e4 Nc6 2. Nc3 e5 3. Bc4 Nf6 4. a3 d5 5. exd5 e4 6. dxc6 Ng4 7. Nxe4 Bc5 8.
+Nh3 Qe7 9. d3 Qe5 10. cxb7 Bxb7 11. Qxg4 Bxe4 12. dxe4 Qf6 13. O-O h5 14. Bb5+
+Kd8 15. Qd7# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.26"]
+[Round "-"]
+[White "arm222222"]
+[Black "tomknoble"]
+[Result "1-0"]
+[WhiteElo "668"]
+[BlackElo "672"]
+[TimeControl "600"]
+[EndTime "12:14:46 GMT+0000"]
+[Termination "arm222222 won by checkmate"]
+
+1. e4 e5 2. f4 Nc6 3. Nc3 Nf6 4. Nf3 Bc5 5. fxe5 Ng4 6. d4 Bb4 7. Ng5 O-O 8.
+Qxg4 d5 9. Qh4 dxe4 10. Qxh7# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.26"]
+[Round "-"]
+[White "tomknoble"]
+[Black "itadoricarlsen"]
+[Result "1-0"]
+[WhiteElo "680"]
+[BlackElo "593"]
+[TimeControl "600"]
+[EndTime "12:17:19 GMT+0000"]
+[Termination "tomknoble won - game abandoned"]
+
+1. e4 d5 2. Nc3 Nf6 3. d3 Ng4 4. h3 Ne5 5. exd5 Qd6 6. Bf4 Qxd5 7. Nxd5 Kd7 8.
+Bxe5 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.26"]
+[Round "-"]
+[White "tomknoble"]
+[Black "vanshgrxver"]
+[Result "1-0"]
+[WhiteElo "688"]
+[BlackElo "676"]
+[TimeControl "600"]
+[EndTime "12:19:16 GMT+0000"]
+[Termination "tomknoble won by resignation"]
+
+1. e4 e5 2. Bc4 Nf6 3. d3 Bc5 4. Nf3 O-O 5. Nxe5 d6 6. Nf3 Bg4 7. h3 Bh5 8. O-O
+h6 9. Be3 Bb6 10. Nc3 Nc6 11. Bxb6 axb6 12. g4 Bg6 13. b3 Nd4 14. Nxd4 c5 15.
+Nf3 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.26"]
+[Round "-"]
+[White "akrepsatranc"]
+[Black "tomknoble"]
+[Result "1-0"]
+[WhiteElo "702"]
+[BlackElo "680"]
+[TimeControl "600"]
+[EndTime "12:24:39 GMT+0000"]
+[Termination "akrepsatranc won by resignation"]
+
+1. e4 e5 2. Qf3 Nf6 3. Bc4 c6 4. g4 d5 5. exd5 cxd5 6. Bb5+ Bd7 7. a4 Bxb5 8.
+axb5 e4 9. Qc3 a6 10. bxa6 bxa6 11. Qe5+ Be7 12. Nf3 exf3 13. O-O Nxg4 14. Qxg7
+Qc7 15. Qxg4 Qc8 16. Qxf3 d4 17. Qxa8 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.26"]
+[Round "-"]
+[White "tomknoble"]
+[Black "chessizzul"]
+[Result "1-0"]
+[WhiteElo "688"]
+[BlackElo "655"]
+[TimeControl "600"]
+[EndTime "12:33:57 GMT+0000"]
+[Termination "tomknoble won - game abandoned"]
+
+1. e4 Nf6 2. Nc3 Ng4 3. Qxg4 e5 4. Nf3 Qf6 5. d4 exd4 6. Nd5 Qg6 7. Qxg6 hxg6 8.
+Nxc7+ Kd8 9. Nxa8 Bb4+ 10. c3 dxc3 11. Ne5 Re8 12. f4 b6 13. f5 gxf5 14. Bg5+ f6
+15. Nf7+ Ke7 16. Bc4 fxg5 17. Nc7 fxe4 18. bxc3 Bxc3+ 19. Ke2 Bxa1 20. Rxa1 Rf8
+21. Nxg5 Nc6 22. Nxe4 Nd4+ 23. Kd3 Nf5 24. g4 Nh4 25. a4 Rf3+ 26. Kd4 Rf4 27. h3
+Nf3+ 28. Ke3 Rf6 29. Nd5+ Ke6 30. Ndxf6+ Ke5 31. g5 Nxg5 32. Nxg5 gxf6 33. Nf3+
+Kf5 34. Rg1 Bb7 35. h4 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.26"]
+[Round "-"]
+[White "dhovk"]
+[Black "tomknoble"]
+[Result "0-1"]
+[WhiteElo "673"]
+[BlackElo "696"]
+[TimeControl "600"]
+[EndTime "12:38:16 GMT+0000"]
+[Termination "tomknoble won by resignation"]
+
+1. Nf3 Nc6 2. Nc3 Nf6 3. d4 d5 4. Bg5 h6 5. Bxf6 exf6 6. e4 dxe4 7. Nxe4 Bd6 8.
+Bc4 O-O 9. d5 Ne5 10. Qe2 Nxf3+ 11. gxf3 Re8 12. Rg1 f5 13. Nxd6 Rxe2+ 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.26"]
+[Round "-"]
+[White "AmeBk_XD"]
+[Black "tomknoble"]
+[Result "0-1"]
+[WhiteElo "681"]
+[BlackElo "704"]
+[TimeControl "600"]
+[EndTime "12:49:21 GMT+0000"]
+[Termination "tomknoble won by resignation"]
+
+1. e4 e5 2. d4 Nc6 3. d5 Nce7 4. Nc3 f5 5. exf5 Nxf5 6. Nf3 d6 7. Bg5 Be7 8.
+Bxe7 Qxe7 9. g3 c6 10. Bh3 Nf6 11. Bxf5 Bxf5 12. Ng5 Nxd5 13. Nxd5 cxd5 14. Nf3
+d4 15. O-O O-O 16. Nh4 Be6 17. Qd3 a6 18. Rad1 b5 19. Qe4 Bxa2 20. c3 dxc3 21.
+bxc3 Bb3 22. Nf5 Qe6 23. Nxd6 Bxd1 24. Rxd1 Rad8 25. Nf7 Rxd1+ 26. Kg2 Qd5 27.
+Qxd5 Rxd5 28. Ng5 a5 29. h4 a4 30. Ne4 a3 31. c4 bxc4 32. Nc3 Rd2 33. Nb5 a2 34.
+Nc3 a1=Q 35. Ne4 Qa8 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.26"]
+[Round "-"]
+[White "tomknoble"]
+[Black "DeepG0702"]
+[Result "0-1"]
+[WhiteElo "696"]
+[BlackElo "711"]
+[TimeControl "600"]
+[EndTime "13:06:34 GMT+0000"]
+[Termination "DeepG0702 won by resignation"]
+
+1. e4 e5 2. Bc4 c5 3. d3 Nc6 4. Nc3 Qf6 5. Nf3 a6 6. O-O d6 7. h3 Nd4 8. Nxd4
+cxd4 9. Nd5 Qd8 10. Qe1 Nf6 11. Bd2 Nxd5 12. Bxd5 Qf6 13. c3 Qg6 14. cxd4 Bxh3
+15. g3 Bxf1 16. Qxf1 Rb8 17. dxe5 dxe5 18. f4 exf4 19. Bxf4 Be7 20. Bxb8 O-O 21.
+Bf4 Bc5+ 22. Kg2 Rc8 23. Bxb7 Rd8 24. Rc1 Be7 25. Bxa6 Qxa6 26. Rc7 Bf6 27. Be5
+Qb6 28. Bxf6 Qxc7 29. Bc3 h6 30. g4 Qd7 31. Qf3 Qxd3 32. Qxd3 Rxd3 33. Bb4 Rd4
+34. a3 Rxe4 35. Kf3 Re6 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.26"]
+[Round "-"]
+[White "tomknoble"]
+[Black "Aryan1112015"]
+[Result "1-0"]
+[WhiteElo "704"]
+[BlackElo "613"]
+[TimeControl "600"]
+[EndTime "13:20:18 GMT+0000"]
+[Termination "tomknoble won by resignation"]
+
+1. e4 e5 2. Nc3 Nf6 3. Bc4 Bc5 4. d3 O-O 5. Nf3 Nc6 6. O-O d6 7. h3 Nd4 8. Be3
+Nxf3+ 9. Qxf3 Bxe3 10. Qxe3 Re8 11. Rfe1 Be6 12. Bxe6 Rxe6 13. Nd5 Nxd5 14. exd5
+Re8 15. Qd2 c6 16. c4 cxd5 17. cxd5 Qb6 18. Re4 Qc5 19. d4 Qxd5 20. f3 b6 21.
+Kh2 exd4 22. Rxd4 Qe5+ 23. f4 Qe4 24. g3 Qe5 25. fxe5 dxe5 26. Re4 Rad8 27. Qe3
+Rd5 28. b4 h6 29. g4 Kh7 30. h4 f6 31. h5 Kg8 32. Kh3 Kf7 33. Kh4 Re6 34. Rc1
+Rd4 35. Rc7+ Re7 36. Rxe7+ Kxe7 37. Rxd4 Ke6 38. Rc4 g5+ 39. Kg3 f5 40. gxf5+
+Kxf5 41. Qe4+ Ke6 42. Rc6+ Kd7 43. Qd5+ Ke7 44. Qd6+ 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.26"]
+[Round "-"]
+[White "msandory"]
+[Black "tomknoble"]
+[Result "0-1"]
+[WhiteElo "698"]
+[BlackElo "712"]
+[TimeControl "600"]
+[EndTime "13:30:33 GMT+0000"]
+[Termination "tomknoble won by resignation"]
+
+1. Nc3 e5 2. d4 Nc6 3. Nf3 Nf6 4. e4 exd4 5. Nxd4 Nxd4 6. Qxd4 c5 7. Qd2 Bd6 8.
+Nd5 Nxd5 9. Qxd5 Qe7 10. Bc4 O-O 11. O-O Qe6 12. Qd3 Qe5 13. f4 Qd4+ 14. Be3
+Qxd3 15. Bxd3 b6 16. e5 Be7 17. a4 d6 18. exd6 Bxd6 19. Be4 Rb8 20. Rad1 Be7 21.
+c3 Bg4 22. Rd7 Rfe8 23. Rxa7 Bf6 24. Bd5 Rxe3 25. Bxf7+ Kf8 26. Bd5 Rd8 27. Rf7+
+Kg8 28. Rd7+ Kf8 29. Rf7+ Ke8 30. Rxf6 gxf6 31. h3 Be2 32. Re1 Rxd5 33. Rxe2
+Rxe2 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.26"]
+[Round "-"]
+[White "Sasha17sd"]
+[Black "tomknoble"]
+[Result "1-0"]
+[WhiteElo "716"]
+[BlackElo "704"]
+[TimeControl "600"]
+[EndTime "13:42:16 GMT+0000"]
+[Termination "Sasha17sd won by resignation"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nxd4 5. Qxd4 Nf6 6. e5 Ng8 7. Bc4 b6 8.
+Qf4 f6 9. exf6 Nxf6 10. Qf3 c6 11. Bg5 Be7 12. Bxf6 Bxf6 13. O-O Bxb2 14. Re1+
+1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.27"]
+[Round "-"]
+[White "tomknoble"]
+[Black "wikiberd"]
+[Result "1-0"]
+[WhiteElo "712"]
+[BlackElo "707"]
+[TimeControl "600"]
+[EndTime "6:31:29 GMT+0000"]
+[Termination "tomknoble won by resignation"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 e5 5. Nf3 Nc6 6. a3 Nf6 7. d5 Nb4 8. Nxe5
+Bf5 9. Bd3 g6 10. O-O O-O-O 11. Nxf7 Nfxd5 12. Nxh8 Rd7 13. Bxf5 gxf5 14. Re1 b6
+15. Re8+ Rd8 16. Rxd8+ Kxd8 17. Nf7+ Kc8 18. Bd2 Na6 19. Nh6 Nc5 20. Nxd5 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.27"]
+[Round "-"]
+[White "tomknoble"]
+[Black "ChessJaydenLn"]
+[Result "0-1"]
+[WhiteElo "704"]
+[BlackElo "716"]
+[TimeControl "600"]
+[EndTime "6:44:59 GMT+0000"]
+[Termination "ChessJaydenLn won by resignation"]
+
+1. e4 d6 2. Bc4 Nf6 3. d3 g6 4. Nf3 Bg7 5. O-O O-O 6. Re1 Nc6 7. Nc3 e5 8. h3
+Nd4 9. Nxd4 exd4 10. Nd5 Re8 11. Nxf6+ Bxf6 12. Bd2 c6 13. c3 b5 14. Bb3 a5 15.
+a4 bxa4 16. Bxa4 Bd7 17. g4 Rb8 18. Rb1 c5 19. Kg2 dxc3 20. Bxd7 Qxd7 21. bxc3
+d5 22. f3 dxe4 23. dxe4 Rxb1 24. Qxb1 Qxd2+ 25. Kf1 Qxc3 26. Qc1 Qxf3+ 27. Kg1
+Bd4+ 28. Kh2 Qf2+ 29. Kh1 Qf3+ 30. Kh2 Be5+ 31. Kg1 Qg3+ 32. Kf1 Qxh3+ 33. Kg1
+Qxg4+ 34. Kh1 Bd4 35. Kh2 Rxe4 36. Rxe4 Qxe4 37. Kh3 Qe3+ 38. Kg2 Qxc1 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.27"]
+[Round "-"]
+[White "masterpiece_sanju"]
+[Black "tomknoble"]
+[Result "1-0"]
+[WhiteElo "693"]
+[BlackElo "696"]
+[TimeControl "600"]
+[EndTime "9:49:43 GMT+0000"]
+[Termination "masterpiece_sanju won by resignation"]
+
+1. c4 e5 2. e4 Bc5 3. Nf3 d6 4. d4 exd4 5. Nxd4 Qf6 6. Be3 Nc6 7. Nxc6 bxc6 8.
+Bxc5 dxc5 9. Bd3 Qxb2 10. Nd2 Qc3 11. Qe2 Qxa1+ 12. Qd1 Qxd1+ 13. Kxd1 Nf6 14.
+Re1 O-O 15. e5 Ng4 16. Nf3 Nxf2+ 17. Ke2 Nxd3 18. Kxd3 Re8 19. h4 h5 20. Re4 g6
+21. Rf4 Bg4 22. Ng5 Rxe5 23. Nxf7 Kg7 24. Nxe5 Rd8+ 25. Ke3 Re8 26. Rf7+ Kh6 27.
+Kf4 Be6 28. Rxc7 Rf8+ 29. Kg3 Bxc4 30. Nxc4 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "Sun_at_HighNooN"]
+[Black "tomknoble"]
+[Result "1-0"]
+[WhiteElo "691"]
+[BlackElo "688"]
+[TimeControl "600"]
+[EndTime "2:58:18 GMT+0000"]
+[Termination "Sun_at_HighNooN won by checkmate"]
+
+1. c4 e5 2. Nc3 Bc5 3. e3 d6 4. a3 Nf6 5. d4 exd4 6. exd4 Bb6 7. Be3 c5 8. Be2
+O-O 9. d5 Re8 10. Qd2 a6 11. Bf3 Bf5 12. h3 Be4 13. Bxe4 Nxe4 14. Nxe4 Rxe4 15.
+b3 Nd7 16. Ne2 Ba5 17. b4 cxb4 18. axb4 Bb6 19. c5 dxc5 20. Ng3 Rxb4 21. O-O a5
+22. Bh6 Qf6 23. Bxg7 Qxg7 24. Nf5 Qf6 25. Qd3 Ne5 26. Qg3+ Ng6 27. Nh6+ Kg7 28.
+Ng4 Qf4 29. Qc3+ f6 30. g3 Qc4 31. Qxf6+ Kg8 32. Nh6# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "tomknoble"]
+[Black "abdelhalimawd"]
+[Result "1-0"]
+[WhiteElo "697"]
+[BlackElo "704"]
+[TimeControl "600"]
+[EndTime "3:04:36 GMT+0000"]
+[Termination "tomknoble won - game abandoned"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qe5+ 4. Qe2 Nc6 5. Qxe5 Nxe5 6. Nf3 Nxf3+ 7. gxf3
+e5 8. Nd5 Bd6 9. c3 Be6 10. Bc4 c6 11. Ne3 b5 12. Bxe6 fxe6 13. d4 b4 14. dxe5
+Bxe5 15. Bd2 bxc3 16. bxc3 O-O-O 17. O-O-O Nf6 18. Ng4 Nd5 19. Nxe5 1-0
+
+[Event "Play vs Bot"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "tomknoble"]
+[Black "Jamie-BOT"]
+[Result "1-0"]
+[WhiteElo "697"]
+[BlackElo "650"]
+[TimeControl "?"]
+[EndDate "2026.11.28"]
+[Termination "tomknoble won by checkmate"]
+
+1. e4 c6 2. Bc4 e6 3. d3 Bd6 4. Nc3 Ne7 5. Nf3 Qb6 6. O-O a6 7. Be3 Qc7 8. a3 c5
+9. e5 O-O 10. exd6 Qxd6 11. b4 Rd8 12. bxc5 b5 13. cxd6 Nec6 14. Bb6 bxc4 15.
+Bxd8 e5 16. dxc4 Kf8 17. Be7+ Kg8 18. Re1 e4 19. Ne5 Nxe5 20. f4 e3 21. Rxe3 h5
+22. fxe5 Nc6 23. Nd5 Rb8 24. Rb1 Rxb1 25. Qxb1 Kh8 26. Rh3 f6 27. exf6 h4 28.
+Rxh4+ Kg8 29. Qb2 Kf7 30. fxg7 Nxe7 31. dxe7 d6 32. Qf6+ Ke8 33. Qf8+ Kd7 34.
+Qd8+ Ke6 35. e8=Q+ Kf5 36. g8=Q Bb7 37. Qef8+ Ke5 38. Qde8# 1-0
+
+[Event "Play vs Bot"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "tomknoble"]
+[Black "Luna-BOT"]
+[Result "1-0"]
+[WhiteElo "697"]
+[BlackElo "1000"]
+[TimeControl "?"]
+[EndDate "2026.11.28"]
+[Termination "tomknoble won by checkmate"]
+
+1. e4 c5 2. Bc4 e5 3. d3 Qf6 4. Qf3 d5 5. Qxf6 Nxf6 6. Bxd5 Nxd5 7. exd5 a5 8.
+a4 Ra7 9. c4 Nd7 10. Nf3 h5 11. h4 Ke7 12. O-O Rh7 13. Re1 Ke8 14. Nc3 b6 15.
+Nb5 Ra6 16. Nc7+ Kd8 17. Nxa6 Bxa6 18. Bg5+ Ke8 19. Nxe5 Nxe5 20. Rxe5+ Kd7 21.
+f4 Kc7 22. f5 Bxc4 23. dxc4 Kd7 24. g3 f6 25. Bxf6 gxf6 26. Re6 Bd6 27. Kg2 Kc7
+28. Rxf6 Be7 29. Re6 Bd8 30. Rc6+ Kb8 31. d6 Rf7 32. Rf1 Kb7 33. Rxc5 bxc5 34.
+Kh3 Bf6 35. b3 Kc6 36. Rd1 Rb7 37. g4 Rxb3+ 38. Kh2 Be5+ 39. Kg2 Bd4 40. gxh5
+Re3 41. h6 Rb3 42. h7 Rb8 43. Re1 Kxd6 44. Kg3 Rh8 45. Rb1 Be5+ 46. Kg4 Bf6 47.
+Rb5 Rd8 48. Rxa5 Rb8 49. h5 Rh8 50. Ra6+ Kc7 51. Rxf6 Rxh7 52. Kg5 Rh8 53. Kg6
+Ra8 54. Kg7 Rxa4 55. h6 Rb4 56. h7 Rxc4 57. h8=Q Ra4 58. Qh2+ Kd7 59. Qd6+ Kc8
+60. Rf8+ Kb7 61. Rf7+ Kc8 62. Qf8# 1-0
+
+[Event "Play vs Bot"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "tomknoble"]
+[Black "Luna-BOT"]
+[Result "1/2-1/2"]
+[WhiteElo "697"]
+[BlackElo "1000"]
+[TimeControl "?"]
+[EndDate "2026.11.28"]
+[Termination "Game drawn by stalemate"]
+
+1. e4 e6 2. Bc4 d5 3. exd5 Qd6 4. dxe6 Nf6 5. exf7+ Kd8 6. d3 Nbd7 7. g3 c6 8.
+Bf4 Ne5 9. Bxe5 Qxe5+ 10. Qe2 Qxe2+ 11. Kxe2 Bg4+ 12. f3 Kc7 13. Nc3 Bh5 14. g4
+Bxf7 15. Bxf7 Nxg4 16. fxg4 g6 17. Nf3 g5 18. Nxg5 Bc5 19. Ne6+ Kb6 20. Nxc5
+Kxc5 21. a3 Rad8 22. b4+ Kd6 23. Ne4+ Ke7 24. Bc4 Rc8 25. Nc5 Rb8 26. Rhe1 Rhg8
+27. h3 Rxg4 28. hxg4 Kd6 29. Kd2 Kc7 30. c3 Rh8 31. a4 Rd8 32. d4 Rc8 33. Ne6+
+Kd6 34. b5 cxb5 35. axb5 Rxc4 36. Rxa7 h5 37. Ng7 hxg4 38. Re6+ Kc7 39. Re7+ Kb8
+40. Rexb7+ Kc8 41. Kd3 g3 42. Nf5 Kd8 43. Rg7 Rc7 44. Nxg3 Rxg7 45. Rxg7 Kc8 46.
+d5 Kd8 47. d6 Ke8 48. d7+ Kd8 49. b6 1/2-1/2
+
+[Event "Play vs Bot"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "tomknoble"]
+[Black "Marko-BOT"]
+[Result "1-0"]
+[WhiteElo "697"]
+[BlackElo "300"]
+[TimeControl "?"]
+[EndDate "2026.11.28"]
+[Termination "tomknoble won by checkmate"]
+
+1. e4 e5 2. Bc4 Qg5 3. Qf3 Qf4 4. Qxf4 exf4 5. d3 g5 6. Nf3 Bc5 7. Nxg5 Kf8 8.
+Nxf7 h6 9. Nxh8 Kg7 10. Bxf4 Kf8 11. Ng6+ Kg7 12. Ne5 Kf8 13. Bxg8 a6 14. Bd5
+Bd4 15. c3 Bb6 16. Na3 Kg7 17. O-O Kf8 18. h4 a5 19. g4 Ke8 20. b4 Ba7 21. bxa5
+Na6 22. Nb5 d6 23. Nxc7+ Nxc7 24. g5 hxg5 25. Bxg5 Bxf2+ 26. Rxf2 Nxd5 27. exd5
+Rxa5 28. c4 Ra8 29. d4 Ra3 30. c5 dxe5 31. dxe5 Rg3+ 32. Kh2 Rg2+ 33. Rxg2 Kd7
+34. Bf4 b5 35. h5 Bb7 36. c6+ Kd8 37. cxb7 Kc7 38. h6 Kxb7 39. h7 Kc8 40. h8=Q+
+Kc7 41. Rg6 b4 42. Qh7+ Kc8 43. Rg8# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "tomknoble"]
+[Black "who-am-I-2"]
+[Result "0-1"]
+[WhiteElo "688"]
+[BlackElo "691"]
+[TimeControl "600"]
+[EndTime "16:19:27 GMT+0000"]
+[Termination "who-am-I-2 won by checkmate"]
+
+1. e4 d6 2. Bc4 Nf6 3. d3 e6 4. Bg5 Be7 5. Nc3 h6 6. Be3 Nc6 7. Nf3 d5 8. exd5
+exd5 9. Nxd5 Nxd5 10. Bxd5 Qxd5 11. O-O Bd6 12. Re1 O-O 13. c3 Bg4 14. c4 Bxh2+
+15. Nxh2 Qh5 16. Qxg4 g6 17. Qxh5 gxh5 18. Bxh6 Rfd8 19. Rad1 Kh7 20. Bg5 Rd7
+21. a3 Kg6 22. Bf4 Rc8 23. b4 h4 24. b5 Nd4 25. Rd2 h3 26. gxh3 Rg8 27. Kh1 Kf5
+28. Be3 Nb3 29. Rdd1 f6 30. Bxa7 b6 31. Rg1 Ra8 32. Bxb6 cxb6 33. Nf3 Rxa3 34.
+Nd4+ Rxd4 35. Kg2 Nc5 36. Kg3 Nxd3 37. f3 Rc3 38. Rgf1 Rcxc4 39. f4 Rc3 40. Ra1
+Nxf4+ 41. Kh4 Rxh3# 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.29"]
+[Round "-"]
+[White "The_XSR_Guy"]
+[Black "tomknoble"]
+[Result "0-1"]
+[WhiteElo "680"]
+[BlackElo "696"]
+[TimeControl "600"]
+[EndTime "6:27:05 GMT+0000"]
+[Termination "tomknoble won by checkmate"]
+
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. Bb5 a6 6. Bxc6 bxc6 7. Qg3 d6 8. Ne2
+Nxe4 9. Qe3 Qg5 10. d3 Qxe3 11. Bxe3 Nc5 12. Bxc5 dxc5 13. O-O Bd6 14. Ng3 Be6
+15. Nc3 c4 16. dxc4 Bxc4 17. Rfd1 O-O 18. Nce4 Rfd8 19. Nf6+ Kg7 20. Nfe4 Rab8
+21. b3 Bd5 22. Nc3 f5 23. Nce2 h5 24. a4 h4 25. Nf1 g5 26. Ne3 Kf6 27. g4 hxg3
+28. Nxg3 f4 29. Ng4+ Kg6 30. Nf1 Bf3 31. Rxd6+ Rxd6 32. Nxe5+ Kf6 33. Nxf3 Kf5
+34. c4 Rxb3 35. Ne1 g4 36. c5 Rd5 37. Rc1 Re5 38. h4 gxh3 39. Nd2 Ra3 40. Nc4
+Rxe1+ 41. Rxe1 Rxa4 42. Nb2 Ra2 43. Nc4 Kg4 44. Ne5+ Kh4 45. Nf3+ Kg4 46. Ne5+
+Kh4 47. Nxc6 a5 48. Ne5 a4 49. f3 a3 50. Ng6+ Kg3 51. Ne5 Rg2+ 52. Kf1 h2 53.
+Ng4 h1=Q# 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.29"]
+[Round "-"]
+[White "efras1200"]
+[Black "tomknoble"]
+[Result "0-1"]
+[WhiteElo "689"]
+[BlackElo "704"]
+[TimeControl "600"]
+[EndTime "8:31:59 GMT+0000"]
+[Termination "tomknoble won - game abandoned"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. Bxc6 bxc6 5. O-O d6 6. Nc3 d5 7. exd5 cxd5 8.
+Re1 e4 9. Nd4 Bb7 10. d3 Bc5 11. dxe4 dxe4 12. Nf5 Qxd1 13. Rxd1 O-O 14. Nb5 g6
+15. Ne7+ Bxe7 16. Nxc7 Rac8 17. Bf4 Kg7 18. Rd7 Nxd7 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.29"]
+[Round "-"]
+[White "tomknoble"]
+[Black "Samy95958"]
+[Result "1-0"]
+[WhiteElo "712"]
+[BlackElo "694"]
+[TimeControl "600"]
+[EndTime "8:42:22 GMT+0000"]
+[Termination "tomknoble won by resignation"]
+
+1. e4 d6 2. Bc4 Nf6 3. d3 g6 4. Nf3 Bg7 5. O-O O-O 6. Nc3 e5 7. Re1 Nc6 8. Be3
+a6 9. h3 b5 10. Bd5 Bb7 11. a3 Rb8 12. g3 Ne7 13. Bxb7 Rxb7 14. d4 exd4 15. Bxd4
+Qd7 16. Bxf6 Bxf6 17. Re3 Qxh3 18. Nd5 Bxb2 19. Nxe7+ Kh8 20. Ra2 Bf6 21. Nd5
+Bg7 22. e5 dxe5 23. Nxe5 Re8 24. Qd4 c6 25. Nf4 Qh6 26. Nxf7+ 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.29"]
+[Round "-"]
+[White "tomknoble"]
+[Black "Fredosimo"]
+[Result "1-0"]
+[WhiteElo "720"]
+[BlackElo "714"]
+[TimeControl "600"]
+[EndTime "14:56:50 GMT+0000"]
+[Termination "tomknoble won by checkmate"]
+
+1. e4 e6 2. Nc3 d5 3. exd5 exd5 4. Nf3 Nf6 5. d4 Bg4 6. Bg5 h6 7. h3 Bh5 8. Bh4
+Be7 9. Be2 O-O 10. O-O c6 11. b4 a5 12. b5 cxb5 13. Nxb5 Nc6 14. c3 Re8 15. Re1
+Qb6 16. a4 Ne4 17. Qc1 g5 18. g4 Bg6 19. Bg3 Nxg3 20. fxg3 Be4 21. Qe3 f6 22. h4
+gxh4 23. Nxh4 f5 24. gxf5 Bxh4 25. gxh4 Bxf5 26. Qxh6 Qd8 27. Nd6 Qd7 28. Nxe8
+Qxe8 29. Qg5+ Qg6 30. Qxg6+ Bxg6 31. Bb5 Re8 32. Rxe8+ Bxe8 33. Re1 Bd7 34. Re2
+Kg7 35. Rh2 Kg6 36. h5+ Kh6 37. Kg2 Bg4 38. Kg3 Bxh5 39. Kf4 Kg6 40. Bxc6 bxc6
+41. Ke5 Bg4 42. Kd6 Kf5 43. Kxc6 Ke4 44. Rh4 Kf5 45. Kxd5 Kg5 46. Rh8 Kf6 47. c4
+Be6+ 48. Kc5 Ke7 49. d5 Bd7 50. d6+ Ke6 51. Rh6+ Ke5 52. Rh5+ Kf6 53. Kd5 Bxa4
+54. c5 Bd7 55. c6 Be6+ 56. Kc5 a4 57. Rh6+ Ke5 58. Rxe6+ Kxe6 59. d7 a3 60. d8=Q
+a2 61. Qa8 a1=Q 62. Qxa1 Ke7 63. Qe5+ Kd8 64. c7+ Kc8 65. Qe7 Kb7 66. Qd8 Ka6
+67. c8=Q+ Ka7 68. Qdc7# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.29"]
+[Round "-"]
+[White "MichalP86"]
+[Black "tomknoble"]
+[Result "0-1"]
+[WhiteElo "719"]
+[BlackElo "728"]
+[TimeControl "600"]
+[EndTime "15:07:38 GMT+0000"]
+[Termination "tomknoble won by resignation"]
+
+1. e3 e5 2. c3 Nc6 3. b4 Nf6 4. Qb3 d5 5. a3 Bd6 6. Nh3 O-O 7. a4 a5 8. bxa5
+Rxa5 9. Bb5 Bd7 10. c4 d4 11. exd4 Nxd4 12. Qc3 c6 13. c5 Ne4 14. Qc4 Bxc5 15.
+f3 cxb5 16. Qa2 Rxa4 17. Qb2 Rxa1 18. Qxa1 Nc2+ 19. Ke2 Nxa1 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.29"]
+[Round "-"]
+[White "tomknoble"]
+[Black "EPC_TD_01"]
+[Result "1-0"]
+[WhiteElo "736"]
+[BlackElo "734"]
+[TimeControl "600"]
+[EndTime "15:11:08 GMT+0000"]
+[Termination "tomknoble won by checkmate"]
+
+1. e4 e5 2. Bc4 Nf6 3. d3 Nc6 4. Nc3 Bb4 5. Bd2 d6 6. a3 Ba5 7. b4 Bb6 8. Nf3 a6
+9. O-O Ng4 10. Be3 Nxe3 11. fxe3 Bxe3+ 12. Kh1 Nd4 13. Nd5 Bg4 14. Nxe3 Nxf3 15.
+gxf3 Bh3 16. Rg1 O-O 17. Qe1 Qf6 18. Qg3 Qe6 19. Qxg7# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.29"]
+[Round "-"]
+[White "fakyamada"]
+[Black "tomknoble"]
+[Result "1/2-1/2"]
+[WhiteElo "737"]
+[BlackElo "736"]
+[TimeControl "600"]
+[EndTime "15:17:17 GMT+0000"]
+[Termination "Game drawn by stalemate"]
+
+1. g3 e5 2. Bg2 Nf6 3. Nc3 Bc5 4. e3 d6 5. Nge2 Bd7 6. O-O Nc6 7. d4 exd4 8.
+Nxd4 Bxd4 9. exd4 O-O 10. Bg5 Re8 11. Nd5 Re6 12. Re1 Rxe1+ 13. Qxe1 Nxd4 14.
+Bxf6 gxf6 15. c3 Nc2 16. Qc1 Nxa1 17. Qxa1 c6 18. Nf4 Be6 19. a3 a5 20. Bf1 b5
+21. a4 bxa4 22. Qxa4 Qb6 23. Nh5 Qb5 24. Nxf6+ Kg7 25. Bxb5 cxb5 26. Qf4 h6 27.
+Nh5+ Kg6 28. Qh4 f5 29. Nf4+ Kh7 30. Qe7+ Kh8 31. Qxe6 Kg7 32. Qxf5 h5 33. Nxh5+
+Kh6 34. Qe4 d5 35. Qxd5 b4 36. Qxa8 bxc3 37. bxc3 a4 38. Qxa4 Kxh5 39. c4 Kg4
+40. c5+ Kh3 41. c6 1/2-1/2
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.29"]
+[Round "-"]
+[White "gabi_738"]
+[Black "tomknoble"]
+[Result "1-0"]
+[WhiteElo "728"]
+[BlackElo "728"]
+[TimeControl "600"]
+[EndTime "15:22:27 GMT+0000"]
+[Termination "gabi_738 won by checkmate"]
+
+1. d4 d5 2. Bf4 Nf6 3. e3 Nc6 4. Bb5 Bf5 5. Bxc6+ bxc6 6. Nf3 e6 7. Nc3 Bd6 8.
+Bxd6 cxd6 9. Qd2 c5 10. dxc5 dxc5 11. Ng5 O-O 12. e4 dxe4 13. Qxd8 Raxd8 14. f3
+exf3 15. Nxf3 Bxc2 16. Ne5 Be4 17. Nxe4 Nxe4 18. Nc6 Rd7 19. Ne5 Rc7 20. O-O-O
+c4 21. Rhe1 f5 22. Rxe4 fxe4 23. Rd4 Rf2 24. Rxe4 c3 25. bxc3 Rxc3+ 26. Kd1 Rb3
+27. Ke1 Rxa2 28. Rd4 Rxg2 29. Rd8# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.29"]
+[Round "-"]
+[White "Elnakash"]
+[Black "tomknoble"]
+[Result "1-0"]
+[WhiteElo "736"]
+[BlackElo "720"]
+[TimeControl "600"]
+[EndTime "15:26:27 GMT+0000"]
+[Termination "Elnakash won by resignation"]
+
+1. e4 e5 2. Bc4 Bc5 3. Nf3 d6 4. d4 Nf6 5. dxc5 dxc5 6. Qxd8+ Kxd8 7. Nxe5 Nxe4
+8. Nxf7+ Ke7 9. Nxh8 Be6 10. Bxe6 Kxe6 11. Be3 Na6 12. O-O Nb4 13. Na3 Rxh8 14.
+Rad1 Nxa2 15. Rde1 Nb4 16. Bxc5 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.29"]
+[Round "-"]
+[White "tomknoble"]
+[Black "jelv71"]
+[Result "1-0"]
+[WhiteElo "728"]
+[BlackElo "727"]
+[TimeControl "600"]
+[EndTime "15:46:27 GMT+0000"]
+[Termination "tomknoble won by checkmate"]
+
+1. e4 c5 2. Bc4 e5 3. d3 Nf6 4. Nf3 d6 5. Nc3 a6 6. O-O Be7 7. Nd5 Nbd7 8. Nxf6+
+Nxf6 9. Re1 O-O 10. h3 b5 11. Bd5 Rb8 12. g4 Nxd5 13. exd5 b4 14. a3 bxa3 15.
+Rxa3 Bb7 16. c4 Qc7 17. Kg2 Bf6 18. g5 Be7 19. h4 Qd7 20. Rh1 Qg4+ 21. Kf1 e4
+22. Rg1 Qf5 23. h5 exf3 24. h6 Qh3+ 25. Ke1 g6 26. Rg3 Qh1+ 27. Kd2 Qxd1+ 28.
+Kxd1 Ra8 29. Rxf3 Bc8 30. Re3 Bxg5 31. Re1 Bh4 32. Rf1 Bg4+ 33. f3 Bf5 34. Rh1
+Bf6 35. Kd2 Bg5+ 36. Kd1 Bxc1 37. Kxc1 Rae8 38. Rxa6 Bxd3 39. Rxd6 Bxc4 40. Kc2
+Re2+ 41. Kc3 Bb5 42. Rb6 Be8 43. Rd1 Re3+ 44. Kc4 Rxf3 45. d6 Rf6 46. Kxc5 Ba4
+47. Rd2 Rd8 48. d7 Bxd7 49. Rxf6 Kf8 50. Rfd6 Ke7 51. b4 Rc8+ 52. Kd5 Rc3 53. b5
+Rb3 54. Rb6 Bxb5 55. Rb7+ Kd8 56. Kc5+ Kc8 57. Rxb5 Rc3+ 58. Kb4 Rc7 59. Rc5 f5
+60. Rxc7+ Kxc7 61. Kc5 Kc8 62. Kd6 Kb7 63. Ke7 Kc6 64. Kf7 Kc5 65. Kg7 Kc4 66.
+Kxh7 Kc3 67. Rf2 Kd3 68. Kxg6 Ke3 69. Rxf5 Ke4 70. h7 Ke3 71. h8=Q Ke2 72. Qe8+
+Kd3 73. Rd5+ Kc4 74. Qc6+ Kb3 75. Rb5+ Ka3 76. Qa6# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.30"]
+[Round "-"]
+[White "Octeroooo"]
+[Black "tomknoble"]
+[Result "0-1"]
+[WhiteElo "706"]
+[BlackElo "736"]
+[TimeControl "600"]
+[EndTime "9:41:58 GMT+0000"]
+[Termination "tomknoble won by resignation"]
+
+1. d4 Nf6 2. d5 e6 3. e4 Bc5 4. Bg5 d6 5. e5 dxe5 6. Bb5+ c6 7. dxc6 bxc6 8.
+Qxd8+ Kxd8 9. Bxf6+ gxf6 10. Ba4 a5 11. Nc3 Na6 12. Bxc6 Rb8 13. O-O-O+ Kc7 14.
+Ba4 Nb4 15. Nb5+ Kb6 16. c3 Nxa2+ 17. Kb1 Nxc3+ 18. bxc3 Bxf2 19. Rd6+ Kc5 20.
+Nf3 Rxb5+ 21. Bxb5 Kxd6 22. Rd1+ Kc5 23. c4 Rg8 24. Rd7 Bxd7 25. Bxd7 Rxg2 26.
+Be8 Rg7 27. h4 Kxc4 28. h5 h6 29. Ka2 Kb4 30. Kb2 a4 31. Nd2 a3+ 32. Ka2 Be3 33.
+Ne4 f5 34. Nd6 Rg2+ 35. Kb1 Kb3 36. Ba4+ Kxa4 37. Nc4 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.30"]
+[Round "-"]
+[White "tomknoble"]
+[Black "kingice111"]
+[Result "1-0"]
+[WhiteElo "744"]
+[BlackElo "730"]
+[TimeControl "600"]
+[EndTime "14:51:22 GMT+0000"]
+[Termination "tomknoble won on time"]
+
+1. e4 e5 2. Bc4 c6 3. d3 d5 4. exd5 cxd5 5. Bb3 d4 6. c3 Nc6 7. Nf3 Nf6 8. O-O
+Bc5 9. Re1 Bd6 10. Ng5 h6 11. Nxf7 Qb6 12. Nxh8 dxc3 13. bxc3 Bd7 14. Nf7 Nd8
+15. Nxd8 Qxd8 16. d4 Qa5 17. Qf3 O-O-O 18. dxe5 Bxe5 19. Bd2 Bg4 20. Qe3 Rxd2
+21. Nxd2 Bxc3 22. Be6+ Kb8 23. Qf4+ Ka8 24. Qc4 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.30"]
+[Round "-"]
+[White "tomknoble"]
+[Black "nilatsss"]
+[Result "1-0"]
+[WhiteElo "752"]
+[BlackElo "748"]
+[TimeControl "600"]
+[EndTime "14:53:04 GMT+0000"]
+[Termination "tomknoble won by resignation"]
+
+1. e4 e5 2. Bc4 b6 3. d3 Bb7 4. Nc3 c6 5. Nf3 h6 6. Nxe5 d5 7. exd5 cxd5 8. Bb5+
+Nc6 9. Nxc6 Bxc6 10. Bxc6+ Qd7 11. Bxd7+ 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.30"]
+[Round "-"]
+[White "batman77x"]
+[Black "tomknoble"]
+[Result "1-0"]
+[WhiteElo "767"]
+[BlackElo "744"]
+[TimeControl "600"]
+[EndTime "14:56:09 GMT+0000"]
+[Termination "batman77x won by checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. d3 Nf6 4. Nc3 Bc5 5. Be2 d6 6. O-O O-O 7. Nd5 Nxd5 8.
+exd5 Nd4 9. c3 Nxf3+ 10. Bxf3 Re8 11. d4 exd4 12. cxd4 Bb6 13. Re1 Rxe1+ 14.
+Qxe1 Bxd4 15. Be3 Bxe3 16. Qxe3 Qf6 17. Qe8# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.30"]
+[Round "-"]
+[White "tomknoble"]
+[Black "Miguel_Martinez11"]
+[Result "0-1"]
+[WhiteElo "735"]
+[BlackElo "747"]
+[TimeControl "600"]
+[EndTime "15:01:50 GMT+0000"]
+[Termination "Miguel_Martinez11 won by resignation"]
+
+1. e4 e6 2. Nc3 Nc6 3. Nf3 d5 4. exd5 exd5 5. Bd3 Nb8 6. O-O Nc6 7. Re1+ Be7 8.
+b3 d4 9. Nb5 Nf6 10. Qe2 O-O 11. Nfxd4 Nxd4 12. Nxd4 Bc5 13. Nf5 Bxf5 14. Bxf5
+g6 15. Bh3 Re8 16. Qb5 Rxe1+ 17. Qf1 Rxf1+ 18. Kxf1 Qd4 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.30"]
+[Round "-"]
+[White "tomknoble"]
+[Black "Wilver3"]
+[Result "0-1"]
+[WhiteElo "727"]
+[BlackElo "748"]
+[TimeControl "600"]
+[EndTime "15:14:03 GMT+0000"]
+[Termination "Wilver3 won by checkmate"]
+
+1. e4 c6 2. Bc4 d5 3. exd5 cxd5 4. Bb3 Nf6 5. Nf3 Bg4 6. O-O h6 7. h3 Bh5 8. Nc3
+e6 9. Re1 Bd6 10. d3 Nbd7 11. Nb5 Bb8 12. g3 a6 13. Nc3 O-O 14. Kg2 Nc5 15. Be3
+Nxb3 16. axb3 Bxf3+ 17. Qxf3 d4 18. Qxb7 Be5 19. Bxh6 dxc3 20. Bg5 Bd4 21. bxc3
+Bxc3 22. Rxa6 Rxa6 23. Qxa6 Bxe1 24. Bxf6 gxf6 25. Qc4 Qa8+ 26. f3 Kh8 27. Qh4+
+Kg8 28. Qxf6 Rc8 29. Qg5+ Kf8 30. Qh6+ Ke7 31. Qh4+ Ke8 32. c4 Qa2+ 33. Kf1 Qf2#
+0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.01"]
+[Round "-"]
+[White "tomknoble"]
+[Black "MyCatLoki"]
+[Result "1-0"]
+[WhiteElo "735"]
+[BlackElo "732"]
+[TimeControl "600"]
+[EndTime "18:40:07 GMT+0000"]
+[Termination "tomknoble won by resignation"]
+
+1. e4 e5 2. Bc4 Nc6 3. d3 Nf6 4. Nc3 Bc5 5. Be3 Bxe3 6. fxe3 O-O 7. Nf3 Ne7 8.
+d4 exd4 9. exd4 c6 10. O-O d5 11. exd5 cxd5 12. Bb3 Qd6 13. Re1 Ng4 14. g3 Nf5
+15. Ne5 Nxe5 16. dxe5 Qb6+ 17. Kg2 Ne3+ 18. Rxe3 Qxe3 19. Nxd5 Qxe5 20. h4 Rd8
+21. Qd2 Qxb2 22. Re1 Be6 23. Ne7+ Kf8 24. Qb4 Ke8 25. Ba4+ 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.01"]
+[Round "-"]
+[White "HarryHarambe"]
+[Black "tomknoble"]
+[Result "0-1"]
+[WhiteElo "728"]
+[BlackElo "743"]
+[TimeControl "600"]
+[EndTime "18:55:27 GMT+0000"]
+[Termination "tomknoble won - game abandoned"]
+
+1. d4 Nf6 2. c4 d5 3. Nf3 dxc4 4. e3 Nc6 5. Bxc4 Be6 6. Bxe6 fxe6 7. Nc3 Ng4 8.
+h3 Nf6 9. g4 g5 10. Nxg5 Bh6 11. Nxe6 Qd7 12. Nc5 Qc8 13. f3 b6 14. Nd3 Nd7 15.
+a3 a5 16. h4 Qb7 17. g5 Bg7 18. Rf1 O-O-O 19. Nb5 h6 20. g6 e5 21. dxe5 Ndxe5
+22. b4 Nxd3+ 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.01"]
+[Round "-"]
+[White "huzayfa342"]
+[Black "tomknoble"]
+[Result "1-0"]
+[WhiteElo "743"]
+[BlackElo "735"]
+[TimeControl "600"]
+[EndTime "19:46:56 GMT+0000"]
+[Termination "huzayfa342 won by resignation"]
+
+1. e4 e5 2. Nf3 Nc6 3. d3 Bc5 4. Nc3 d6 5. Be3 Bb6 6. Bxb6 axb6 7. d4 exd4 8.
+Nxd4 Nxd4 9. Qxd4 Nf6 10. Bb5+ Bd7 11. Bxd7+ Qxd7 12. Nd5 Nxd5 13. Qxg7 Ke7 14.
+exd5 c6 15. O-O cxd5 16. Rfe1+ Kd8 17. Qxh8+ 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.01"]
+[Round "-"]
+[White "Bernha_rt"]
+[Black "tomknoble"]
+[Result "0-1"]
+[WhiteElo "744"]
+[BlackElo "743"]
+[TimeControl "600"]
+[EndTime "19:56:59 GMT+0000"]
+[Termination "tomknoble won - game abandoned"]
+
+1. e4 e5 2. Nf3 Nc6 3. h3 Bc5 4. Bb5 d6 5. Bxc6+ bxc6 6. O-O Nf6 7. d3 O-O 8.
+Be3 Bxe3 9. fxe3 d5 10. exd5 cxd5 11. e4 dxe4 12. dxe4 Qxd1 13. Rxd1 Nxe4 14.
+Nxe5 Re8 15. Rd5 Bb7 16. Rd3 Rxe5 17. Nd2 Nxd2 18. Rd1 g6 19. R3xd2 a5 20. Rd7
+Rc5 21. Rf1 Bd5 22. b3 Be6 23. Rdd1 Rxc2 24. a4 Bxb3 25. Rd7 Bxa4 26. Rdxf7 Bb5
+27. R1f6 Rc1+ 28. Kh2 Rf1 29. Rxf1 Bxf1 30. Rxf1 a4 31. Ra1 a3 32. Kg3 h5 33.
+Kh4 Kg7 34. Kg5 c5 35. g4 hxg4 36. Kxg4 c4 37. Kf4 Kh6 38. Ke3 Kh5 39. Kd2 Kh4
+40. Kc3 Kxh3 41. Kxc4 g5 42. Rh1+ Kg4 43. Rg1+ Kh4 44. Ra1 a2 45. Kd3 g4 46. Ke2
+Kh3 47. Kf2 g3+ 48. Kf3 g2 49. Kf2 Kh2 50. Kf3 g1=Q 51. Rxg1 Kxg1 52. Kg3 a1=Q
+0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.01"]
+[Round "-"]
+[White "tomknoble"]
+[Black "VaraSkin"]
+[Result "1-0"]
+[WhiteElo "751"]
+[BlackElo "751"]
+[TimeControl "600"]
+[EndTime "20:38:55 GMT+0000"]
+[Termination "tomknoble won by resignation"]
+
+1. e4 e5 2. Bc4 Nf6 3. d3 Nc6 4. Nc3 d6 5. h3 Be6 6. Bxe6 fxe6 7. Nf3 d5 8. exd5
+exd5 9. O-O d4 10. Ne4 Nxe4 11. dxe4 Bd6 12. Re1 O-O 13. Bg5 Qd7 14. c3 dxc3 15.
+bxc3 Be7 16. Qxd7 Bxg5 17. Nxg5 Rad8 18. Qxc7 h6 19. Ne6 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.01"]
+[Round "-"]
+[White "tomknoble"]
+[Black "NautGM"]
+[Result "0-1"]
+[WhiteElo "743"]
+[BlackElo "760"]
+[TimeControl "600"]
+[EndTime "20:51:39 GMT+0000"]
+[Termination "NautGM won by resignation"]
+
+1. e4 e5 2. Bc4 Nf6 3. d3 d5 4. exd5 Nxd5 5. Nf3 Bb4+ 6. Bd2 Bd6 7. Bxd5 O-O 8.
+O-O Bc5 9. c4 Qf6 10. Bg5 Qf5 11. a3 Be6 12. Bxb7 Nd7 13. Bxa8 Rxa8 14. Nbd2 f6
+15. Be3 Bxe3 16. fxe3 Qxd3 17. Re1 Rb8 18. Qe2 Qc2 19. Rab1 Rxb2 20. Rxb2 Qxb2
+21. a4 Nc5 22. Rb1 Qa3 23. Rb8+ Kf7 24. Qd1 Qxe3+ 25. Kf1 Qd3+ 26. Qe2 Qc2 27.
+Ra8 Nxa4 28. Rxa7 Nc3 29. Rxc7+ Kg6 30. Qe4+ Nxe4 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.01"]
+[Round "-"]
+[White "nioplkjh34"]
+[Black "tomknoble"]
+[Result "0-1"]
+[WhiteElo "718"]
+[BlackElo "751"]
+[TimeControl "600"]
+[EndTime "13:43:01 GMT+0000"]
+[Termination "tomknoble won by resignation"]
+
+1. d4 d5 2. Nf3 Nf6 3. Bf4 Bf5 4. e3 e6 5. Nc3 Bd6 6. Bg3 O-O 7. Bd3 Bg6 8. Ng5
+Bxd3 9. Qxd3 Ne4 10. f3 Nxg5 11. Bh4 Be7 12. e4 Re8 13. O-O-O Nc6 14. a3 a6 15.
+exd5 exd5 16. Qf5 Ne6 17. g3 Bxh4 18. gxh4 Qf6 19. Qxd5 Qxh4 20. Rdf1 Nexd4 21.
+Qc4 Ne2+ 22. Kb1 Qxc4 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.01"]
+[Round "-"]
+[White "someonecurse"]
+[Black "tomknoble"]
+[Result "0-1"]
+[WhiteElo "737"]
+[BlackElo "759"]
+[TimeControl "600"]
+[EndTime "13:55:47 GMT+0000"]
+[Termination "tomknoble won on time"]
+
+1. d4 d5 2. Bf4 Bf5 3. e3 e6 4. c3 Nf6 5. Bd3 Bxd3 6. Qxd3 Bd6 7. Bxd6 Qxd6 8.
+Nd2 O-O 9. Ngf3 Re8 10. O-O Ng4 11. h3 Nf6 12. b4 b6 13. a4 a5 14. bxa5 Rxa5 15.
+Nb3 Ra6 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.01"]
+[Round "-"]
+[White "tomknoble"]
+[Black "afgani_chaap"]
+[Result "1-0"]
+[WhiteElo "767"]
+[BlackElo "767"]
+[TimeControl "600"]
+[EndTime "14:02:08 GMT+0000"]
+[Termination "tomknoble won - game abandoned"]
+
+1. e4 d6 2. Bc4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. e5 dxe5 6. Nxe5 O-O 7. O-O Qd4 8.
+Bxf7+ Kh8 9. Re1 Nc6 10. Nb5 1-0
