@@ -409,8 +409,11 @@ function buildPuzzles(){
         steps:[{u:p.bu,s:p.b,f:p.bl[0].f,lg:p.lg}],alts:p.pz,played:p.s});
     });
   });
+  (DATA.lpz||[]).forEach(x=>out.push({id:'l'+x.id,type:'lichess',g:-1,ply:0,fen:x.fen,col:x.col,steps:x.steps,rating:x.r,themes:x.th}));
   return out;
 }
+const THEME_WORDS={mateIn1:'Checkmate in 1',mateIn2:'Checkmate in 2',fork:'Fork (one piece attacks two)',pin:'Pin',hangingPiece:'Free piece',skewer:'Skewer',discoveredAttack:'Discovered attack',backRankMate:'Back-rank mate',deflection:'Deflection',sacrifice:'Sacrifice',attraction:'Attraction',endgame:'Endgame'};
+function themeLine(p){ const t=(p.themes||[]).find(x=>THEME_WORDS[x]); return t?THEME_WORDS[t]:''; }
 const PUZ=buildPuzzles();
 let SOLVED={}; try{SOLVED=JSON.parse(localStorage.getItem('cr_solved')||'{}');}catch(e){}
 function saveSolved(){ try{localStorage.setItem('cr_solved',JSON.stringify(SOLVED));}catch(e){} }
@@ -438,7 +441,7 @@ function trainerFinish(clean){
 }
 function trainerAttempt(uci){
   const p=T.order[T.pos], st=p.steps[T.step]; T.sel=null; T.arrow=null;
-  const same=uci.slice(0,4)===st.u.slice(0,4);
+  const same=uci.slice(0,4)===st.u.slice(0,4) || (st.mates&&st.mates.some(m=>m.slice(0,4)===uci.slice(0,4)));
   const sg=p.col==='w'?1:-1;
   const alt = !same && p.alts ? p.alts.find(c=>c.u.slice(0,4)===uci.slice(0,4)) : null;
   const altOK = alt && (sg*p.alts[0].c - sg*alt.c) <= 40;
@@ -463,11 +466,11 @@ function renderTrainer(){
     <div class="card"><div class="n">${T.best}</div><div class="l">Best streak (this visit)</div></div>
     <div class="card"><div class="n">${T.session}</div><div class="l">Solved this visit</div></div>
     <div class="card"><div class="n">${nSolved}/${total}</div><div class="l">Solved overall (saved in this browser)</div></div></div>`;
-  const n1=PUZ.filter(x=>x.type==='tactic').length, n2=PUZ.filter(x=>x.type==='mistake').length;
+  const n1=PUZ.filter(x=>x.type==='tactic').length, n2=PUZ.filter(x=>x.type==='mistake').length, n3=PUZ.filter(x=>x.type==='lichess').length;
   const fb=(f,label)=>`<button class="b ${T.filter===f?'pri':''}" onclick="CR.tfilter('${f}')">${label}</button>`;
-  h+=`<div class="btns" style="margin:0 0 12px">${fb('all','All ('+total+')')}${fb('tactic','Tactics from my games ('+n1+')')}${fb('mistake','My own mistakes ('+n2+')')}</div>`;
+  h+=`<div class="btns" style="margin:0 0 12px">${fb('all','All ('+total+')')}${fb('tactic','Tactics from my games ('+n1+')')}${fb('mistake','My own mistakes ('+n2+')')}${n3?fb('lichess','Lichess puzzles ('+n3+')'):''}</div>`;
   if(!p){ $('main').innerHTML=h+`<p class="mute">No puzzles in this group yet. Add more games and they will appear here.</p>`; return; }
-  const g=GAMES[p.g], flip=p.col==='b', st=p.steps[T.step];
+  const g=GAMES[p.g]||null, flip=p.col==='b', st=p.steps[T.step];
   let hl=[],arrows=[];
   if(T.hint>=1&&!T.done&&st) hl=[st.u.slice(0,2)];
   if(T.hint>=2&&!T.done&&st) arrows.push({from:st.u.slice(0,2),to:st.u.slice(2,4),color:'#4caf50'});
@@ -475,7 +478,7 @@ function renderTrainer(){
   if(T.solution&&st&&T.done) arrows.push({from:st.u.slice(0,2),to:st.u.slice(2,4),color:'#4caf50'});
   const side=p.col==='w'?'White':'Black';
   const color={good:'#7fb069',bad:'#e5534b',warn:'#d9c04a'}[T.kind]||'var(--text)';
-  const src = p.type==='mistake' ? 'This is a position where you missed the best move.' : 'A position from your game where one move wins.';
+  const src = p.type==='lichess' ? ('Lichess puzzle, rating '+p.rating+(themeLine(p)?' \u00b7 '+themeLine(p):'')) : p.type==='mistake' ? 'This is a position where you missed the best move.' : 'A position from your game where one move wins.';
   const moveStr = p.steps.length>1 ? ' This puzzle has '+Math.ceil(p.steps.length/2)+' moves.' : '';
   h+=`<div id="top"><div id="boardwrap"><div id="boardcol">${boardSVG(T.fen,flip,hl,arrows,trainerOverlay(flip))}</div></div>
     <div id="panel"><div class="commentary"><span class="badge" style="background:#58a6ff">Puzzle</span><b>${side} to move</b>
@@ -488,7 +491,7 @@ function renderTrainer(){
   h+=`<div class="btns">`;
   if(!T.done) h+=`<button class="b" onclick="CR.thint()">💡 Hint</button><button class="b" onclick="CR.tsol()">Show solution</button><button class="b" onclick="CR.tnext()">Skip</button>`;
   else h+=`<button class="b pri" onclick="CR.tnext()">Next puzzle ▶</button>`;
-  h+=`</div><div class="mute" style="margin-top:12px;font-size:13px">From your game vs ${esc(g.opp||g.black)} (${esc(g.date)}) · <button class="link" onclick="CR.openAt(${p.g},${Math.max(0,p.ply-1)},'normal')">open that moment in the game</button></div>
+  h+=`</div>${g?`<div class="mute" style="margin-top:12px;font-size:13px">From your game vs ${esc(g.opp||g.black)} (${esc(g.date)}) · <button class="link" onclick="CR.openAt(${p.g},${Math.max(0,p.ply-1)},'normal')">open that moment in the game</button></div>`:''}
     </div></div></div>`;
   $('main').innerHTML=h; window.scrollTo(0,keepY);
 }
