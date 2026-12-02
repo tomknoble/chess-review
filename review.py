@@ -424,7 +424,9 @@ def main():
             engine.quit()
 
     pieces = {k: re.sub(r' id="[^"]*"', "", v) for k, v in chess.svg.PIECES.items()}  # piece art (Cburnett, via python-chess)
-    data = {"user": user, "depth": depth, "games": games, "overview": build_overview(games), "pieces": pieces}
+    lp = os.path.join(HERE, "lichess_puzzles.json")
+    lpz = json.load(open(lp)) if os.path.exists(lp) else []
+    data = {"user": user, "depth": depth, "games": games, "overview": build_overview(games), "pieces": pieces, "lpz": lpz}
     tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
     html = tpl.replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))
     os.makedirs(args.out, exist_ok=True)
