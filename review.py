@@ -165,6 +165,39 @@ def puzzle_data(bd, engine, depth):
     return out, [m.uci() for m in bd.legal_moves]
 
 
+def tactic_steps(board, engine, depth, color):
+    """Follow the engine's line while each of our moves is clearly the ONLY good one.
+    Returns alternating steps: our move, opponent reply, our move, ... (ends on our move)."""
+    steps, b = [], board.copy()
+    for n in range(3):
+        if b.is_game_over() or b.legal_moves.count() < 2:
+            break
+        lines = engine.analyse(b, chess.engine.Limit(depth=depth), multipv=2)
+        if len(lines) < 2 or not lines[0].get("pv"):
+            break
+        s1 = lines[0]["score"].pov(color).score(mate_score=10000)
+        s2 = lines[1]["score"].pov(color).score(mate_score=10000)
+        if s1 < 150 or s1 - s2 < (200 if n == 0 else 150):
+            break
+        pv = lines[0]["pv"]
+        mv = pv[0]
+        lg = [m.uci() for m in b.legal_moves]
+        san = b.san(mv)
+        b2 = b.copy()
+        b2.push(mv)
+        steps.append({"u": mv.uci(), "s": san, "f": b2.fen(), "lg": lg, "gap": s1 - s2})
+        if b2.is_game_over() or len(pv) < 2:
+            break
+        reply = pv[1]
+        rs = b2.san(reply)
+        b2.push(reply)
+        steps.append({"u": reply.uci(), "s": rs, "f": b2.fen()})
+        b = b2
+    if steps and len(steps) % 2 == 0:
+        steps = steps[:-1]          # the puzzle ends on our last move
+    return steps
+
+
 def analyse_game(game, engine, depth, user):
     h = game.headers
     moves = list(game.mainline_moves())
@@ -227,6 +260,29 @@ def analyse_game(game, engine, depth, user):
                 rec["pz"], rec["lg"] = puzzle_data(bd, engine, depth)
         plies.append(rec)
 
+    # --- tactics puzzles: positions where YOU had one clearly winning move
+    tact = []
+    if my_color is not None:
+        cands = []
+        for i in range(len(moves)):
+            if boards[i].turn != my_color:
+                continue
+            sign = 1 if my_color == chess.WHITE else -1
+            if sign * fields[i][0] < 150:
+                continue
+            st = tactic_steps(boards[i], engine, depth, my_color)
+            if st:
+                cands.append((st[0]["gap"], i, st))
+        cands.sort(key=lambda c: -c[0])
+        taken = []
+        for gap, i, st in cands:
+            if len(tact) >= 4 or any(abs(i - j) < 6 for j in taken):
+                continue
+            taken.append(i)
+            tact.append({"ply": i + 1, "fen": boards[i].fen(), "col": "w" if my_color == chess.WHITE else "b",
+                         "steps": [{k: v for k, v in x.items() if k != "gap"} for x in st]})
+        tact.sort(key=lambda t: t["ply"])
+
     result = h.get("Result", "*")
     outcome = None
     if my_color is not None:
@@ -245,7 +301,7 @@ def analyse_game(game, engine, depth, user):
         "mycolor": None if my_color is None else ("white" if my_is_white else "black"),
         "outcome": outcome,
         "opp": None if my_color is None else (h.get("Black") if my_is_white else h.get("White")),
-        "start": start_fen, "plies": plies,
+        "start": start_fen, "plies": plies, "tact": tact,
     }
     for side, name in (("w", "accw"), ("b", "accb")):
         mine = [p["acc"] for p in plies if p["col"] == side]
@@ -350,7 +406,7 @@ def main():
     games = []
     try:
         for n, g in enumerate(raw, 1):
-            blob = f"{g}|{depth}|{user}|v5"
+            blob = f"{g}|{depth}|{user}|v6"
             ck = os.path.join(cache_dir, hashlib.sha1(blob.encode()).hexdigest() + ".json")
             if os.path.exists(ck):
                 games.append(json.load(open(ck)))
