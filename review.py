@@ -380,8 +380,9 @@ def main():
                 if g is None:
                     break
                 h = g.headers
-                key = (h.get("White"), h.get("Black"), h.get("Date"), h.get("EndTime"), h.get("UTCTime"),
-                       h.get("Link"))
+                # same players + same finish time + same moves = same game (even if it came from two sources)
+                key = (h.get("White"), h.get("Black"), (h.get("EndTime") or "").split(" ")[0], h.get("Result"),
+                       " ".join(m.uci() for m in g.mainline_moves()))
                 if key in seen:
                     continue
                 seen.add(key)

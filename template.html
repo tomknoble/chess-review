@@ -227,6 +227,56 @@ function renderSide(){
 }
 
 /* ---------- overview ---------- */
+/* ---------- top habits to fix ---------- */
+const TAG_THEMES={hung:['hangingPiece'],missed_mate:['mateIn1','mateIn2'],walked_mate:['mateIn1','mateIn2'],missed_tactic:['fork','pin','skewer','discoveredAttack','deflection']};
+const PHASE_INFO={
+  opening:['Slips in the first 10 moves','Your opening moves cost you a lot. Bring out knights and bishops, castle early, and avoid moving the same piece twice.'],
+  endgame:['Mistakes when few pieces are left','Endgames are decided by small things. Keep your king active, do not rush, and check every capture before you play it.']};
+function phaseOf(g,i){
+  const p=g.plies[i], board=(p.f||'').split(' ')[0].replace(/[^a-zA-Z]/g,'');
+  if(board.length<=14) return 'endgame';
+  return Math.ceil((i+1)/2)<=10?'opening':'middle';
+}
+function computeHabits(){
+  const items={}; let total=0, nLoss=0;
+  GAMES.forEach((g,gi)=>{
+    if(g.outcome==null) return; if(g.outcome==='L') nLoss++;
+    g.plies.forEach((p,i)=>{
+      if(!p.me||!(p.k==='mistake'||p.k==='blunder')) return;
+      total+=p.l;
+      const keys=[]; if(p.tg&&p.tg!=='other') keys.push(p.tg);
+      const ph=phaseOf(g,i); if(ph==='opening'||ph==='endgame') keys.push(ph);
+      keys.forEach(k=>{
+        const it=items[k]||(items[k]={k,count:0,cost:0,games:new Set(),lossGames:new Set(),best:null});
+        it.count++; it.cost+=p.l; it.games.add(gi); if(g.outcome==='L') it.lossGames.add(gi);
+        if(!it.best||p.l>it.best.l) it.best={gi,i,l:p.l};
+      });
+    });
+  });
+  const list=Object.values(items).filter(x=>x.count>=3).sort((a,b)=>b.cost-a.cost).slice(0,3);
+  return {list,total,nLoss};
+}
+function habitsHTML(){
+  const H=computeHabits(); if(!H.list.length) return '';
+  let h=`<div class="box"><b>🎯 Your top ${H.list.length} habits to fix</b><div class="mute" style="margin:4px 0 10px">Found by looking at all your games, ranked by how much each one cost you. Fix these first and your rating will climb fastest.</div>`;
+  H.list.forEach((it,n)=>{
+    const info=PHASE_INFO[it.k]||TAGS[it.k]; const g=GAMES[it.best.gi], p=g.plies[it.best.i];
+    const before=it.best.i>0?g.plies[it.best.i-1].f:g.start, flip=g.mycolor==='black';
+    const arrows=[]; if(p.u) arrows.push({from:p.u.slice(0,2),to:p.u.slice(2,4),color:'#e5534b'});
+    if(p.bu) arrows.push({from:p.bu.slice(0,2),to:p.bu.slice(2,4),color:'#4caf50'});
+    const share=H.total?Math.round(100*it.cost/H.total):0;
+    h+=`<div style="display:flex;gap:16px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)">
+      <div style="width:250px;max-width:100%">${boardSVG(before,flip,[],arrows)}<div class="mute" style="font-size:12px;margin-top:4px"><span style="color:#e5534b">Red</span> = what you played, <span style="color:#4caf50">green</span> = better</div></div>
+      <div style="flex:1;min-width:240px"><div style="font-size:18px;font-weight:700">${n+1}. ${esc(info[0])}</div>
+        <div style="margin:6px 0">It happened <b>${it.count} times</b> in <b>${it.games.size} of your ${D.overview.n} games</b>${it.lossGames.size?`, including <b>${it.lossGames.size}</b> of your ${H.nLoss} losses`:''}. It accounts for about <b>${share}%</b> of all the ground you gave away.</div>
+        <div class="mute" style="margin-bottom:8px">${esc(info[1])}</div>
+        ${p.w?`<div style="margin-bottom:8px"><b>Worst example</b> (move ${Math.ceil((it.best.i+1)/2)} vs ${esc(g.opp)}): ${esc(p.w)}</div>`:''}
+        <div class="btns"><button class="b" onclick="CR.openAt(${it.best.gi},${it.best.i+1},'quiz')">Try that position</button>${TAG_THEMES[it.k]?`<button class="b pri" onclick="CR.tpractice('${it.k}')">🧩 Practise puzzles like this</button>`:''}</div>
+      </div></div>`;
+  });
+  return h+'</div>';
+}
+
 function renderOverview(){
   const ov=D.overview, r=ov.record;
   let h = `<h2>Overview</h2>`;
@@ -238,6 +288,7 @@ function renderOverview(){
     <div class="card"><div class="n">${ov.by_color.black.W}–${ov.by_color.black.D}–${ov.by_color.black.L}</div><div class="l">As Black</div></div>
     <div class="card"><div class="n">${ov.acc.W??'–'}% / ${ov.acc.L??'–'}%</div><div class="l">Avg accuracy in wins / losses</div></div>
   </div>`;
+  h += habitsHTML();
   h += `<div class="box"><b>Converting winning positions</b><div class="mute" style="margin:4px 0 8px">Games where you reached about +3 pawns or better.</div>`;
   const a=ov.ahead; h += `<div class="bar"><span style="width:${a.n?100*a.won/a.n:0}%;background:var(--green)"></span><span style="flex:1;background:var(--red)"></span></div>`;
   h += `<div style="margin-top:6px">You won <b>${a.won}</b> of <b>${a.n}</b> games where you were clearly ahead.</div>`;
@@ -406,7 +457,7 @@ function buildPuzzles(){
     (g.tact||[]).forEach(x=>out.push({id:'t'+gi+'-'+x.ply,type:'tactic',g:gi,ply:x.ply,fen:x.fen,col:x.col,steps:x.steps}));
     g.plies.forEach((p,i)=>{
       if(p.pz&&p.lg&&p.bu&&p.bl&&p.bl[0]) out.push({id:'m'+gi+'-'+(i+1),type:'mistake',g:gi,ply:i+1,fen:(i>0?g.plies[i-1].f:g.start),col:p.col,
-        steps:[{u:p.bu,s:p.b,f:p.bl[0].f,lg:p.lg}],alts:p.pz,played:p.s});
+        steps:[{u:p.bu,s:p.b,f:p.bl[0].f,lg:p.lg}],alts:p.pz,played:p.s,tag:p.tg});
     });
   });
   (DATA.lpz||[]).forEach(x=>out.push({id:'l'+x.id,type:'lichess',g:-1,ply:0,fen:x.fen,col:x.col,steps:x.steps,rating:x.r,themes:x.th}));
@@ -416,12 +467,22 @@ const THEME_WORDS={mateIn1:'Checkmate in 1',mateIn2:'Checkmate in 2',fork:'Fork 
 function themeLine(p){ const t=(p.themes||[]).find(x=>THEME_WORDS[x]); return t?THEME_WORDS[t]:''; }
 const PUZ=buildPuzzles();
 let SOLVED={}; try{SOLVED=JSON.parse(localStorage.getItem('cr_solved')||'{}');}catch(e){}
-function saveSolved(){ try{localStorage.setItem('cr_solved',JSON.stringify(SOLVED));}catch(e){} }
-const T={order:[],pos:0,filter:'all',sel:null,step:0,fen:'',hint:0,failed:false,done:false,solution:false,msg:'',kind:'',
+function saveSolved(){ try{localStorage.setItem('cr_solved',JSON.stringify(SOLVED));localStorage.setItem('cr_stats',JSON.stringify(ST));}catch(e){} }
+let ST={streak:0,best:0,total:0,days:{}}; try{ST=Object.assign(ST,JSON.parse(localStorage.getItem('cr_stats')||'{}'));}catch(e){}
+function todayKey(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function exportCode(){ try{return btoa(JSON.stringify({s:SOLVED,t:ST}));}catch(e){return '';} }
+function importCode(c){
+  try{ const o=JSON.parse(atob(c.trim())); if(!o||!o.s) return false;
+    Object.assign(SOLVED,o.s); const t=o.t||{};
+    ST.best=Math.max(ST.best,t.best||0); ST.streak=Math.max(ST.streak,t.streak||0);
+    Object.keys(t.days||{}).forEach(k=>{ST.days[k]=Math.max(ST.days[k]||0,t.days[k]);});
+    ST.total=Object.keys(SOLVED).length; saveSolved(); return true; }catch(e){ return false; }
+}
+const T={tag:null,order:[],pos:0,filter:'all',sel:null,step:0,fen:'',hint:0,failed:false,done:false,solution:false,msg:'',kind:'',
          session:0,streak:0,best:0,timer:null,arrow:null,token:0};
 function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function startOrder(){
-  const list=PUZ.filter(p=>T.filter==='all'||p.type===T.filter);
+  const list=PUZ.filter(p=>(T.filter==='all'||p.type===T.filter)&&(!T.tag||(p.type==='lichess'?(p.themes||[]).some(x=>(TAG_THEMES[T.tag]||[]).includes(x)):(p.type==='mistake'&&p.tag===T.tag))));
   const fresh=shuffle(list.filter(p=>!SOLVED[p.id])), old=shuffle(list.filter(p=>SOLVED[p.id]));
   T.order=fresh.concat(old); T.pos=0;
 }
@@ -433,10 +494,10 @@ function loadPuzzle(){
 function trainerFinish(clean){
   const p=T.order[T.pos]; T.done=true; T.sel=null;
   if(clean && !T.failed && !T.hint && !T.solution){
-    T.session++; T.streak++; T.best=Math.max(T.best,T.streak); SOLVED[p.id]=1; saveSolved();
+    const first=!SOLVED[p.id]; T.session++; ST.streak++; ST.best=Math.max(ST.best,ST.streak); SOLVED[p.id]=1; ST.total=Object.keys(SOLVED).length; if(first){const k=todayKey(); ST.days[k]=(ST.days[k]||0)+1;} saveSolved();
     T.msg='✔ Puzzle solved! Well done.'; T.kind='good';
   } else {
-    T.streak=0; T.msg='Solved, but with mistakes or hints, so it does not count. Try it again later without help.'; T.kind='warn';
+    ST.streak=0; saveSolved(); T.msg='Solved, but with mistakes or hints, so it does not count. Try it again later without help.'; T.kind='warn';
   }
 }
 function trainerAttempt(uci){
@@ -454,7 +515,7 @@ function trainerAttempt(uci){
     return;
   }
   if(altOK){ T.arrow={from:st.u.slice(0,2),to:st.u.slice(2,4)}; trainerFinish(true); T.msg='✔ '+sanWords(alt.s)+' is also very strong! (The engine’s top choice was '+sanWords(st.s)+'.)'; renderTrainer(); return; }
-  T.failed=true; T.streak=0; T.msg='That is not it. Think about forcing moves: checks, captures and threats. Try again!'; T.kind='bad'; renderTrainer();
+  T.failed=true; ST.streak=0; saveSolved(); T.msg='That is not it. Think about forcing moves: checks, captures and threats. Try again!'; T.kind='bad'; renderTrainer();
 }
 function trainerOverlay(flip){ const p=T.order[T.pos], st=p&&p.steps[T.step]; return (!T.done&&st&&st.lg)?overlayFor(st.lg,T.sel,flip,'CR.tsq'):''; }
 function renderTrainer(){
@@ -462,13 +523,16 @@ function renderTrainer(){
   const p=T.order[T.pos];
   const total=PUZ.length, nSolved=PUZ.filter(x=>SOLVED[x.id]).length;
   let h=`<h2>🧩 Puzzle trainer</h2><div class="cards">
-    <div class="card"><div class="n">${T.streak}</div><div class="l">Current streak</div></div>
-    <div class="card"><div class="n">${T.best}</div><div class="l">Best streak (this visit)</div></div>
-    <div class="card"><div class="n">${T.session}</div><div class="l">Solved this visit</div></div>
-    <div class="card"><div class="n">${nSolved}/${total}</div><div class="l">Solved overall (saved in this browser)</div></div></div>`;
+    <div class="card"><div class="n">${ST.streak}</div><div class="l">Current streak</div></div>
+    <div class="card"><div class="n">${ST.best}</div><div class="l">Best streak ever</div></div>
+    <div class="card"><div class="n">${ST.days[todayKey()]||0}</div><div class="l">New puzzles solved today</div></div>
+    <div class="card"><div class="n">${nSolved}/${total}</div><div class="l">Solved overall</div></div></div>
+    <div class="mute" style="margin:-4px 0 10px;font-size:13px">Days practised: ${Object.keys(ST.days).length} \u00b7 Progress is saved in this browser automatically. <button class="link" onclick="CR.tbackup()">Move progress to another device</button></div>
+    ${T.backup?`<div class="commentary" style="margin-bottom:12px"><b>Save or move your progress</b><div class="mute" style="margin:6px 0">To copy it: select all the text below and copy it. To load it on another device: paste a code below and press Load.</div><textarea id="bk" rows="3" style="width:100%;box-sizing:border-box">${exportCode()}</textarea><div class="btns" style="margin-top:8px"><button class="b pri" onclick="CR.tload()">Load this code</button><button class="b" onclick="CR.tbackup()">Close</button></div></div>`:''}`;
   const n1=PUZ.filter(x=>x.type==='tactic').length, n2=PUZ.filter(x=>x.type==='mistake').length, n3=PUZ.filter(x=>x.type==='lichess').length;
   const fb=(f,label)=>`<button class="b ${T.filter===f?'pri':''}" onclick="CR.tfilter('${f}')">${label}</button>`;
   h+=`<div class="btns" style="margin:0 0 12px">${fb('all','All ('+total+')')}${fb('tactic','Tactics from my games ('+n1+')')}${fb('mistake','My own mistakes ('+n2+')')}${n3?fb('lichess','Lichess puzzles ('+n3+')'):''}</div>`;
+  if(T.tag) h+=`<div class="mute" style="margin:-4px 0 10px">Practising: <b>${esc((TAGS[T.tag]||[T.tag])[0])}</b> \u00b7 <button class="link" onclick="CR.tfilter('all')">show all puzzles</button></div>`;
   if(!p){ $('main').innerHTML=h+`<p class="mute">No puzzles in this group yet. Add more games and they will appear here.</p>`; return; }
   const g=GAMES[p.g]||null, flip=p.col==='b', st=p.steps[T.step];
   let hl=[],arrows=[];
@@ -501,7 +565,10 @@ function refresh(){ renderSide(); if(S.tab==='game') renderGame(); else if(S.tab
 window.CR = {
   overview(){clearTimeout(T.timer);S.tab='overview';S.g=null;refresh();window.scrollTo(0,0);},
   puzzles(){S.tab='puzzles';S.g=null;if(!T.order.length){startOrder();loadPuzzle();}refresh();window.scrollTo(0,0);},
-  tfilter(f){T.filter=f;startOrder();loadPuzzle();renderTrainer();},
+  tbackup(){ T.backup=!T.backup; renderTrainer(); },
+  tload(){ const v=document.getElementById('bk').value; if(importCode(v)){T.backup=false;startOrder();loadPuzzle();renderTrainer();} else alert('That code did not work. Copy the whole text and try again.'); },
+  tpractice(tag){T.tag=tag;T.filter='all';S.tab='puzzles';S.g=null;startOrder();loadPuzzle();refresh();window.scrollTo(0,0);},
+  tfilter(f){T.tag=null;T.filter=f;startOrder();loadPuzzle();renderTrainer();},
   tnext(){T.pos=(T.pos+1)%Math.max(1,T.order.length);loadPuzzle();renderTrainer();},
   tsq(sq){
     if(T.done) return;
@@ -513,8 +580,8 @@ window.CR = {
     }
     T.sel=froms.has(sq)?sq:null; renderTrainer();
   },
-  thint(){ if(T.done) return; T.hint=Math.min(2,T.hint+1); T.streak=0; renderTrainer(); },
-  tsol(){ if(T.done) return; T.solution=true; T.failed=true; T.streak=0; T.done=true; T.sel=null; T.msg='Here is the solution.'; T.kind='warn'; renderTrainer(); },
+  thint(){ if(T.done) return; T.hint=Math.min(2,T.hint+1); ST.streak=0; saveSolved(); renderTrainer(); },
+  tsol(){ if(T.done) return; T.solution=true; T.failed=true; ST.streak=0; saveSolved(); T.done=true; T.sel=null; T.msg='Here is the solution.'; T.kind='warn'; renderTrainer(); },
   open(i){clearTimeout(T.timer);S.tab='game';S.g=i;S.ply=0;S.mode='normal';S.flip=false;refresh();window.scrollTo(0,0);},
   openAt(i,ply,mode){clearTimeout(T.timer);S.tab='game';S.g=i;S.ply=ply;S.mode=mode;S.flip=false;S.sel=null;S.attempt=null;S.line=null;refresh();window.scrollTo(0,0);},
   go(n){S.ply=n;S.mode='normal';S.line=null;S.sel=null;S.attempt=null;renderGame();},
