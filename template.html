@@ -468,7 +468,7 @@ function themeLine(p){ const t=(p.themes||[]).find(x=>THEME_WORDS[x]); return t?
 const PUZ=buildPuzzles();
 let SOLVED={}; try{SOLVED=JSON.parse(localStorage.getItem('cr_solved')||'{}');}catch(e){}
 function saveSolved(){ try{localStorage.setItem('cr_solved',JSON.stringify(SOLVED));localStorage.setItem('cr_stats',JSON.stringify(ST));}catch(e){} }
-let ST={streak:0,best:0,total:0,days:{}}; try{ST=Object.assign(ST,JSON.parse(localStorage.getItem('cr_stats')||'{}'));}catch(e){}
+let ST={streak:0,best:0,total:0,days:{},fails:{}}; try{ST=Object.assign(ST,JSON.parse(localStorage.getItem('cr_stats')||'{}'));}catch(e){}
 function todayKey(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function exportCode(){ try{return btoa(JSON.stringify({s:SOLVED,t:ST}));}catch(e){return '';} }
 function importCode(c){
@@ -476,6 +476,7 @@ function importCode(c){
     Object.assign(SOLVED,o.s); const t=o.t||{};
     ST.best=Math.max(ST.best,t.best||0); ST.streak=Math.max(ST.streak,t.streak||0);
     Object.keys(t.days||{}).forEach(k=>{ST.days[k]=Math.max(ST.days[k]||0,t.days[k]);});
+    ST.fails=ST.fails||{}; Object.keys(t.fails||{}).forEach(k=>{ if(!ST.fails[k]||t.fails[k].due<ST.fails[k].due) ST.fails[k]=t.fails[k]; });
     ST.total=Object.keys(SOLVED).length; saveSolved(); return true; }catch(e){ return false; }
 }
 const T={tag:null,order:[],pos:0,filter:'all',sel:null,step:0,fen:'',hint:0,failed:false,done:false,solution:false,msg:'',kind:'',
@@ -483,21 +484,31 @@ const T={tag:null,order:[],pos:0,filter:'all',sel:null,step:0,fen:'',hint:0,fail
 function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function startOrder(){
   const list=PUZ.filter(p=>(T.filter==='all'||p.type===T.filter)&&(!T.tag||(p.type==='lichess'?(p.themes||[]).some(x=>(TAG_THEMES[T.tag]||[]).includes(x)):(p.type==='mistake'&&p.tag===T.tag))));
-  const fresh=shuffle(list.filter(p=>!SOLVED[p.id])), old=shuffle(list.filter(p=>SOLVED[p.id]));
-  T.order=fresh.concat(old); T.pos=0;
+  const now=Date.now(), isDue=p=>ST.fails&&ST.fails[p.id]&&ST.fails[p.id].due<=now;
+  const due=shuffle(list.filter(isDue));
+  const rest=list.filter(p=>!isDue(p));
+  // new puzzles first, and among them the ones that match your top habits come earlier
+  let weak=[]; try{ weak=computeHabits().list.map(x=>x.k); }catch(e){}
+  const themes=[].concat(...weak.map(k=>TAG_THEMES[k]||[]));
+  const score=p=>((p.type==='mistake'&&weak.includes(p.tag))||(p.type==='lichess'&&(p.themes||[]).some(x=>themes.includes(x))))?0:1;
+  const fresh=shuffle(rest.filter(p=>!SOLVED[p.id])).sort((a,b)=>score(a)-score(b)), old=shuffle(rest.filter(p=>SOLVED[p.id]));
+  T.order=due.concat(fresh,old); T.pos=0;
 }
 function loadPuzzle(){
   clearTimeout(T.timer); T.token++;
   const p=T.order[T.pos]; if(!p) return;
   T.step=0; T.fen=p.fen; T.sel=null; T.hint=0; T.failed=false; T.done=false; T.solution=false; T.msg=''; T.kind=''; T.arrow=null;
 }
+const DAY=86400000;
+function markFail(p){ if(!p||T.markedId===p.id+':'+T.token) return; T.markedId=p.id+':'+T.token; ST.fails=ST.fails||{}; ST.fails[p.id]={due:Date.now()+DAY,lvl:0}; delete SOLVED[p.id]; saveSolved(); }
+function dueList(){ const n=Date.now(); return PUZ.filter(p=>ST.fails&&ST.fails[p.id]&&ST.fails[p.id].due<=n); }
 function trainerFinish(clean){
   const p=T.order[T.pos]; T.done=true; T.sel=null;
   if(clean && !T.failed && !T.hint && !T.solution){
-    const first=!SOLVED[p.id]; T.session++; ST.streak++; ST.best=Math.max(ST.best,ST.streak); SOLVED[p.id]=1; ST.total=Object.keys(SOLVED).length; if(first){const k=todayKey(); ST.days[k]=(ST.days[k]||0)+1;} saveSolved();
+    const first=!SOLVED[p.id]; const fl=ST.fails&&ST.fails[p.id]; if(fl){ fl.lvl++; if(fl.lvl>=3) delete ST.fails[p.id]; else fl.due=Date.now()+[1,3,7][fl.lvl]*DAY; } T.session++; ST.streak++; ST.best=Math.max(ST.best,ST.streak); SOLVED[p.id]=1; ST.total=Object.keys(SOLVED).length; if(first){const k=todayKey(); ST.days[k]=(ST.days[k]||0)+1;} saveSolved();
     T.msg='✔ Puzzle solved! Well done.'; T.kind='good';
   } else {
-    ST.streak=0; saveSolved(); T.msg='Solved, but with mistakes or hints, so it does not count. Try it again later without help.'; T.kind='warn';
+    markFail(p); ST.streak=0; saveSolved(); T.msg='Solved, but with mistakes or hints, so it does not count. Try it again later without help.'; T.kind='warn';
   }
 }
 function trainerAttempt(uci){
@@ -515,7 +526,7 @@ function trainerAttempt(uci){
     return;
   }
   if(altOK){ T.arrow={from:st.u.slice(0,2),to:st.u.slice(2,4)}; trainerFinish(true); T.msg='✔ '+sanWords(alt.s)+' is also very strong! (The engine’s top choice was '+sanWords(st.s)+'.)'; renderTrainer(); return; }
-  T.failed=true; ST.streak=0; saveSolved(); T.msg='That is not it. Think about forcing moves: checks, captures and threats. Try again!'; T.kind='bad'; renderTrainer();
+  T.failed=true; markFail(p); ST.streak=0; saveSolved(); T.msg='That is not it. Think about forcing moves: checks, captures and threats. Try again!'; T.kind='bad'; renderTrainer();
 }
 function trainerOverlay(flip){ const p=T.order[T.pos], st=p&&p.steps[T.step]; return (!T.done&&st&&st.lg)?overlayFor(st.lg,T.sel,flip,'CR.tsq'):''; }
 function renderTrainer(){
@@ -527,7 +538,7 @@ function renderTrainer(){
     <div class="card"><div class="n">${ST.best}</div><div class="l">Best streak ever</div></div>
     <div class="card"><div class="n">${ST.days[todayKey()]||0}</div><div class="l">New puzzles solved today</div></div>
     <div class="card"><div class="n">${nSolved}/${total}</div><div class="l">Solved overall</div></div></div>
-    <div class="mute" style="margin:-4px 0 10px;font-size:13px">Days practised: ${Object.keys(ST.days).length} \u00b7 Progress is saved in this browser automatically. <button class="link" onclick="CR.tbackup()">Move progress to another device</button></div>
+    <div class="mute" style="margin:-4px 0 10px;font-size:13px">Days practised: ${Object.keys(ST.days).length} \u00b7 ${dueList().length?'<b>'+dueList().length+' puzzle'+(dueList().length>1?'s':'')+' due for review</b> (they come first) \u00b7 ':''} Progress is saved in this browser automatically. <button class="link" onclick="CR.tbackup()">Move progress to another device</button></div>
     ${T.backup?`<div class="commentary" style="margin-bottom:12px"><b>Save or move your progress</b><div class="mute" style="margin:6px 0">To copy it: select all the text below and copy it. To load it on another device: paste a code below and press Load.</div><textarea id="bk" rows="3" style="width:100%;box-sizing:border-box">${exportCode()}</textarea><div class="btns" style="margin-top:8px"><button class="b pri" onclick="CR.tload()">Load this code</button><button class="b" onclick="CR.tbackup()">Close</button></div></div>`:''}`;
   const n1=PUZ.filter(x=>x.type==='tactic').length, n2=PUZ.filter(x=>x.type==='mistake').length, n3=PUZ.filter(x=>x.type==='lichess').length;
   const fb=(f,label)=>`<button class="b ${T.filter===f?'pri':''}" onclick="CR.tfilter('${f}')">${label}</button>`;
@@ -580,8 +591,8 @@ window.CR = {
     }
     T.sel=froms.has(sq)?sq:null; renderTrainer();
   },
-  thint(){ if(T.done) return; T.hint=Math.min(2,T.hint+1); ST.streak=0; saveSolved(); renderTrainer(); },
-  tsol(){ if(T.done) return; T.solution=true; T.failed=true; ST.streak=0; saveSolved(); T.done=true; T.sel=null; T.msg='Here is the solution.'; T.kind='warn'; renderTrainer(); },
+  thint(){ if(T.done) return; T.hint=Math.min(2,T.hint+1); markFail(T.order[T.pos]); ST.streak=0; saveSolved(); renderTrainer(); },
+  tsol(){ if(T.done) return; T.solution=true; T.failed=true; markFail(T.order[T.pos]); ST.streak=0; saveSolved(); T.done=true; T.sel=null; T.msg='Here is the solution.'; T.kind='warn'; renderTrainer(); },
   open(i){clearTimeout(T.timer);S.tab='game';S.g=i;S.ply=0;S.mode='normal';S.flip=false;refresh();window.scrollTo(0,0);},
   openAt(i,ply,mode){clearTimeout(T.timer);S.tab='game';S.g=i;S.ply=ply;S.mode=mode;S.flip=false;S.sel=null;S.attempt=null;S.line=null;refresh();window.scrollTo(0,0);},
   go(n){S.ply=n;S.mode='normal';S.line=null;S.sel=null;S.attempt=null;renderGame();},
